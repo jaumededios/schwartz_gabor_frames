@@ -1,0 +1,49 @@
+\section{What the frame assumption gives us}\label{sec:frame-assumption}
+
+From now on assume, for contradiction, that there exists
+$g\in \cS(\R^d)$ such that $G(g,\Lambda_q)$ is a frame.
+
+For $0\le r<q$, define
+\[
+h_r:=T_{re_d}g.
+\]
+By Proposition \ref{prop:reduction} and Proposition \ref{prop:frame-criterion}, there exist
+constants $A,B>0$ such that
+\[
+A\le m_g(x,\omega):=\sum_{r=0}^{q-1}|Zh_r(x,\omega)|^2\le B
+\]
+for almost every $(x,\omega)\in Q\times Q^*$.
+
+Each $Zh_r$ is smooth, so $m_g$ is continuous. Also, because of the quasi-periodicity in
+Lemma \ref{lem:zak-basic},
+\[
+Zh_r(x+\lambda,\omega+\mu)
+=e^{2\pi i\,\lambda\cdot(\omega+\mu)}Zh_r(x,\omega)
+=e^{2\pi i\,\lambda\cdot \omega}Zh_r(x,\omega),
+\]
+since $\lambda\cdot \mu\in \Z$ for $\lambda\in L$ and $\mu\in L^\perp$. Hence
+\[
+|Zh_r(x+\lambda,\omega+\mu)|=|Zh_r(x,\omega)|
+\qquad (\lambda\in L,\ \mu\in L^\perp).
+\]
+Therefore $m_g$ is periodic with respect to the lattice $L\times L^\perp$ and descends to a
+continuous function on the torus
+\[
+X:=(\R^d/L)\times (\R^d/L^\perp).
+\]
+Equip $X$ with the normalized Haar measure induced from Lebesgue measure on the
+fundamental domain $Q\times Q^*$.
+Since $m_g\ge A$ almost everywhere and $m_g$ is continuous, in fact
+\[
+m_g(x,\omega)\ge A
+\qquad\text{for every }(x,\omega)\in X.
+\]
+Indeed, if $m_g(x_0,\omega_0)<A$, continuity would force the same strict inequality on a whole
+open neighborhood of $(x_0,\omega_0)$, and that open neighborhood has positive Lebesgue measure,
+contradicting the almost-everywhere bound.
+
+Lifting this estimate back to $\R^d\times \R^d$ by periodicity, we have proved:
+\[
+m_g(x,\omega)>0
+\qquad\text{for every }(x,\omega)\in \R^d\times \R^d.
+\]

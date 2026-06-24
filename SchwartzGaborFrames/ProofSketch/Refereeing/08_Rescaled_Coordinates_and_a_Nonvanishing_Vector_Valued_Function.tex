@@ -1,0 +1,87 @@
+\section*{Refereeing report on \texttt{Parts/08\_Rescaled\_Coordinates\_and\_a\_Nonvanishing\_Vector\_Valued\_Function.tex}}
+
+\section*{Overall verdict}
+
+I did not find a fatal mathematical error in this section. The intended reduction is
+essentially sound: after the Zak-transform step and the pointwise lower bound on
+\(m_g\), the paper does produce a smooth \(\C^q\)-valued map on \(\R^{2q}\) with the
+twisted periodicity needed for Section~9.
+
+That said, this section is the first place where the dimension bookkeeping becomes
+fragile. The argument is correct only after a few implicit identifications are made
+explicitly, and those identifications matter for Lean-style formalization and for a
+careful black-box read.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The periodicity statement on lines 20--23 is dimensionally under-specified.}
+Lemma~\ref{lem:zak-basic} is stated for shifts by \(\lambda_0\in L\subset \R^d\) and
+\(\mu_0\in L^\perp\subset \R^d\), but line 22 writes the formula as if
+\(n,m\in \Z^d\) could be fed directly into the lemma. What is actually happening is the
+implicit embedding
+\[
+n\mapsto (n_1,\dots,n_{d-1},qn_d)\in L,\qquad
+m\mapsto (m_1,\dots,m_{d-1},m_d/q)\in L^\perp.
+\]
+Only after that identification does the phase reduce to \(e^{2\pi i\,n\cdot v}\).
+As written, the reader has to reconstruct this coordinate map mentally, and a formal
+black-box consumer would need it stated explicitly.
+
+\item \textbf{The restriction to the first \(q\) coordinates on lines 25--33 leaves the
+number of frozen coordinates implicit.}
+The notation
+\[
+\widetilde s_r(u_1,\dots,u_q,0,\dots,0,\ v_1,\dots,v_q,0,\dots,0)
+\]
+does not say how many zeros are inserted. There are \(d-q\) omitted \(u\)-coordinates
+and \(d-q\) omitted \(v\)-coordinates, except in the degenerate case \(q=d\), where no
+zeros are inserted at all. This is not a mathematical contradiction, but it is exactly
+the kind of coordinate ambiguity that can turn into a formalization bug if the omitted
+count is not made explicit.
+
+\item \textbf{The nonvanishing claim on lines 49--55 depends on the stronger
+pointwise positivity proved in Section~7, not merely on the frame bounds on
+\(Q\times Q^*\).}
+The equality
+\[
+\sum_{r=0}^{q-1}|F_r(u,v)|^2 = m_g(x(u),\omega(v))
+\]
+does imply \(F(u,v)\neq 0\), but only because Section~7 upgraded the almost-everywhere
+bound \(m_g\ge A\) on \(Q\times Q^*\) to the pointwise statement
+\(m_g(x,\omega)>0\) for every \((x,\omega)\in \R^d\times \R^d\).
+If one reads Section~7 too literally as an almost-everywhere statement only, then this
+step fails. So the dependency is correct, but it should be remembered as a genuine
+logical input here rather than as a tautology from the current section alone.
+
+\item \textbf{The reduction to \(\R^{2q}\) is valid, but only as a coordinate slice, not
+as a canonical quotient.}
+The later topological obstruction only needs some smooth map
+\(\R^{2q}\to \C^q\setminus\{0\}\) with twisted periodicity, so freezing the remaining
+coordinates at zero is enough. But the text does not say why the first \(q\) coordinates
+were chosen, nor does it warn the reader that this is an arbitrary slice of the full
+\(2d\)-dimensional Zak coordinate system. That is harmless mathematically, but it is a
+hidden choice that should be stated if the section is meant to be reused as a black box.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+For later sections, the key output of this section is the existence of a smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+with
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v)\qquad (n,m\in \Z^q).
+\]
+That statement is usable, but only if the reader remembers the implicit embedding of
+\(\Z^q\) into \(\Z^d\) and the pointwise positivity imported from Section~7. Without
+those two clarifications, the section is not quite self-contained enough for a Lean
+translation.
+
+\section*{Conclusion}
+
+No fatal correctness break was found. The main issues are hidden coordinate embeddings,
+underspecified zero-padding, and an implicit reliance on the stronger positivity
+statement from Section~7. Those are not minor stylistic nits: they are exactly the
+places where the reduction to \(\R^{2q}\) could fail if the bookkeeping were changed.

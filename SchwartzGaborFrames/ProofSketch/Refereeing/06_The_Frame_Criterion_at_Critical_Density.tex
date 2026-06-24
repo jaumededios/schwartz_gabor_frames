@@ -1,0 +1,67 @@
+\section*{Refereeing report on \texttt{Parts/06\_The\_Frame\_Criterion\_at\_Critical\_Density.tex}}
+
+\section*{Overall verdict}
+
+The proposition is essentially the standard Zak-transform frame criterion for a
+critical-density multiwindow Gabor system. I did not find a fatal mathematical mismatch
+between the statement and the proof, and the black-box conclusion needed later in
+Sections 7 and 8 is the right one.
+
+The proof, however, contains a few places where it is stronger in words than in what is
+actually written. Two of them are technical imprecision, but one of them is a genuine
+hidden convention dependency. If this section is going to be Lean-verified, those points
+should be made explicit.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The phrase ``bounded on the compact set \(Q\times Q^*\)'' is literally
+false as written.} In line 28, \(Q=[0,1)^{d-1}\times[0,q)\) and
+\(Q^*=[0,1)^{d-1}\times[0,1/q)\) are half-open boxes, so \(Q\times Q^*\) is not compact.
+The intended argument is still valid because \(Zh_r\) is smooth on all of
+\(\mathbb R^{2d}\), hence bounded on the compact closure
+\(\overline Q\times\overline{Q^*}\), or on any compact fundamental domain. But the proof
+as written uses compactness of a set that is not compact, so this line should be corrected.
+
+\item \textbf{The inner-product identity on lines 33--36 silently fixes a convention
+that is not stated anywhere.} The step
+\[
+\langle Zf,e_{\lambda,\mu}Zh_r\rangle
+=\langle Zf\,\overline{Zh_r},e_{\lambda,\mu}\rangle
+\]
+is correct if the Hilbert-space inner product is linear in the first variable. If the
+document or later formalization uses the opposite convention, then the displayed formula
+must be conjugated accordingly. Since the paper never states an inner-product convention,
+the proof is currently relying on a hidden assumption. This is not a mathematical error in
+the abstract, but it is a real implementation hazard.
+
+\item \textbf{The converse direction compresses the essential-measure argument too
+aggressively.} Lines 53--58 are the usual argument, but the step from
+\[
+A\|F\|_2^2\le \int |F|^2m_h\le B\|F\|_2^2\qquad\forall F\in L^2(Q\times Q^*)
+\]
+to the almost-everywhere bounds on \(m_h\) is not literally immediate. One needs to note
+that \(Q\times Q^*\) has finite measure, so \(\mathbf 1_E\in L^2\) for every measurable
+\(E\), and then apply the inequality to level sets such as
+\(E=\{m_h>B+\varepsilon\}\) and \(E=\{m_h<A-\varepsilon\}\) to force the essential
+bounds. The conclusion is correct, but the proof is currently skipping the only
+nontrivial measure-theoretic step in the section.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+The proposition statement itself is the right one for later use: it gives the exact
+integral identity for arbitrary Schwartz windows, and it packages the frame criterion in
+terms of the Zak-energy density \(m_h\). Nothing essential is missing from the statement.
+
+What later sections actually need is slightly weaker than the full proposition: they only
+use the case \(h_r=T_{re_d}g\) with \(g\in\mathcal S(\mathbb R^d)\), plus the fact that
+\(m_g\) is continuous because each \(Zh_r\) is smooth. Those later steps are supported by
+the statement here, provided the two technical corrections above are made explicit.
+
+\section*{Conclusion}
+
+I did not find a fatal gap in the frame criterion itself. The section is mathematically
+sound at the level of ideas, but it should be tightened at the compactness line, the
+inner-product convention, and the measure-theoretic converse so that it is genuinely safe
+as a black box for the later sections and for formal verification.

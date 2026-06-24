@@ -1,0 +1,84 @@
+\section{The frame criterion at critical density}\label{sec:frame-criterion}
+
+\begin{proposition}\label{prop:frame-criterion}
+Let $h_0,\dots,h_{m-1}\in \cS(\R^d)$ and define
+\[
+m_h(x,\omega):=\sum_{r=0}^{m-1}|Zh_r(x,\omega)|^2.
+\]
+Then for every $f\in L^2(\R^d)$,
+\[
+\sum_{r=0}^{m-1}\sum_{\lambda\in L}\sum_{\mu\in L^\perp}
+|\langle f,\pi(\lambda,\mu)h_r\rangle|^2
+=
+\int_{Q\times Q^*}|Zf(x,\omega)|^2\,m_h(x,\omega)\,dx\,d\omega.
+\]
+Consequently, the system
+\[
+\bigl(\pi(\lambda,\mu)h_r\bigr)_{\lambda\in L,\ \mu\in L^\perp,\ 0\le r<m}
+\]
+is a frame for $L^2(\R^d)$ if and only if there exist constants $A,B>0$ such that
+\[
+A\le m_h(x,\omega)\le B
+\qquad\text{for almost every }(x,\omega)\in Q\times Q^*.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $r$. Since $h_r$ is Schwartz, Lemma \ref{lem:zak-basic} shows that $Zh_r$ is smooth,
+hence bounded on the compact set $\overline Q\times \overline{Q^*}$. Therefore
+$Zf\,\overline{Zh_r}\in L^2(Q\times Q^*)$.
+
+Using Proposition \ref{prop:zak-unitary} and Lemma \ref{lem:zak-basic}, we get
+\[
+\langle f,\pi(\lambda,\mu)h_r\rangle
+=\langle Zf,Z(\pi(\lambda,\mu)h_r)\rangle
+=\langle Zf,e_{\lambda,\mu}Zh_r\rangle
+=\langle Zf\,\overline{Zh_r},e_{\lambda,\mu}\rangle.
+\]
+By Lemma \ref{lem:characters}, the functions $e_{\lambda,\mu}$ form an orthonormal basis
+of $L^2(Q\times Q^*)$. So Parseval gives
+\[
+\sum_{\lambda\in L}\sum_{\mu\in L^\perp}
+|\langle f,\pi(\lambda,\mu)h_r\rangle|^2
+=
+\int_{Q\times Q^*}|Zf|^2\,|Zh_r|^2.
+\]
+Now sum over $r=0,\dots,m-1$.
+
+The equivalence with the pointwise bounds for $m_h$ is immediate. If
+$A\le m_h\le B$, then
+\[
+A\|Zf\|_2^2\le \int |Zf|^2m_h\le B\|Zf\|_2^2,
+\]
+and $Z$ is unitary. Conversely, if the system is a frame, then because $Z$ is onto,
+\[
+A\|F\|_2^2\le \int_{Q\times Q^*}|F|^2m_h\le B\|F\|_2^2
+\]
+for every $F\in L^2(Q\times Q^*)$. Applying this with $F=\mathbf 1_E$ for measurable
+sets $E\subset Q\times Q^*$, we obtain
+\[
+A|E|\le \int_E m_h\le B|E|.
+\]
+For $\varepsilon>0$, let
+\[
+E_\varepsilon^+:=\{(x,\omega)\in Q\times Q^*:m_h(x,\omega)>B+\varepsilon\}.
+\]
+Then
+\[
+(B+\varepsilon)|E_\varepsilon^+|
+\le \int_{E_\varepsilon^+}m_h
+\le B|E_\varepsilon^+|,
+\]
+so $|E_\varepsilon^+|=0$. Similarly, if
+\[
+E_\varepsilon^-:=\{(x,\omega)\in Q\times Q^*:m_h(x,\omega)<A-\varepsilon\},
+\]
+then
+\[
+A|E_\varepsilon^-|
+\le \int_{E_\varepsilon^-}m_h
+\le (A-\varepsilon)|E_\varepsilon^-|,
+\]
+so $|E_\varepsilon^-|=0$.
+Taking the union over rational $\varepsilon>0$ shows that $A\le m_h\le B$ almost everywhere.
+\end{proof}

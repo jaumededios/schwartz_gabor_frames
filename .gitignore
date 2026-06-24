@@ -1,0 +1,16 @@
+/.lake
+*.olean
+*.ilean
+.DS_Store
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.out
+*.log
+**/main.pdf
+.claude/scheduled_tasks.lock
+.codex
+.vscode/mcp.json
+.proof-audit-tools/
+SchwartzGaborFrames/ScaffoldingNotes/

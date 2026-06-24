@@ -1,0 +1,31 @@
+name = "SchwartzGaborFrames"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Showcase_CZ", "Showcase_Schwartz"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+# Latest available stable mathlib tag as of 2026-04-16.
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "Comparator"
+
+[[lean_lib]]
+name = "BridgeLemmas"
+
+[[lean_lib]]
+name = "SchwartzGaborFrames"
+
+[[lean_lib]]
+name = "Showcase_CZ"
+
+[[lean_lib]]
+name = "Showcase_Schwartz"

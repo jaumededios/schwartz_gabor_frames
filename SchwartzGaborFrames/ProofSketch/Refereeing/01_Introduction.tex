@@ -1,0 +1,66 @@
+% Refereeing report for Sketch/Parts/01_Introduction.tex
+
+\section*{Overall verdict}
+
+The introduction is mostly consistent with the later sections, and the formal theorem
+statement itself appears to match the proved result: it fixes a specific family of
+lattices \(\Lambda_q\) with \(2\le q\le d\), asserts rationality and density \(q>1\),
+and claims nonexistence of a Schwartz Gabor frame window.
+
+I did not find a missing hypothesis in the theorem statement itself. The main issues are
+in the surrounding prose, where the scope of the result is easy to overread and the
+roadmap slightly oversimplifies the obstruction step.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The theorem statement is correct as written, but the surrounding prose is
+broader than what the theorem actually proves.} The opening question asks about whether
+\emph{a lattice in phase space} of density \(>1\) admits a nice window, and the theorem
+then gives a counterexample family \(\Lambda_q\). That is fine. But the sentence
+``even for rational lattices the answer is no'' can be read as a statement about all
+rational lattices. What the paper actually establishes is that \emph{there exist} rational
+lattices of density \(>1\) for which no Schwartz Gabor frame window exists. The abstract
+states the universal negation correctly; the introduction should stay just as careful.
+
+\item \textbf{The roadmap description of the final obstruction is inaccurate in a
+mathematically relevant way.} The last bullet says that the frame bounds ``produce \(q\)
+smooth complex-valued functions on a torus which can never vanish simultaneously.'' That
+is not what Sections 8--9 literally construct. The actual output of the frame assumption
+is a smooth map
+\[
+F:\mathbb R^{2q}\to \mathbb C^q\setminus\{0\}
+\]
+with a \emph{twisted} periodicity law
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v),
+\]
+and the contradiction is obtained only after normalizing \(F\) and converting the twist
+into a differential-form identity on the torus. So the issue is not just cosmetic: the
+bundle/twist structure is essential to the proof, and the introduction currently skips
+that point.
+
+\item \textbf{The phrase ``on a torus'' should be qualified.} Related to the previous
+point, the functions \(F_r\) in Section 8 do not descend to ordinary scalar-valued
+functions on \(\mathbb T^{2q}\). They are twisted-periodic components of a vector-valued
+map on \(\mathbb R^{2q}\). If the introduction wants to preview the topological step, it
+should either mention the twisted periodicity explicitly or say only that the argument
+eventually reduces to a statement on the torus after a normalization step.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+The theorem statement in the introduction uses only definitions introduced earlier:
+\(\Lambda_q\) is explicitly a lattice in \(\mathbb R^d\times \mathbb R^d\), the density
+notation \(D(\Lambda_q)\) is defined in Section 2, and the frame/Gabor/Schwartz notation
+is also defined there. I did not find any missing assumptions in the theorem statement
+that would prevent another agent from using it as a black box.
+
+The only caution is that the prose should not be read as proving a universal theorem about
+all rational lattices. The later sections only supply one concrete counterexample family.
+
+\section*{Conclusion}
+
+No internal inconsistency was found in the formal theorem statement, but the introduction
+should be tightened to avoid overclaiming the scope of the result and to describe the
+final topological step more accurately.

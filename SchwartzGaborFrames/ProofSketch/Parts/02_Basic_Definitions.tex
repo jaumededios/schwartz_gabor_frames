@@ -1,0 +1,85 @@
+\section{Basic definitions}\label{sec:basic-definitions}
+
+Throughout the paper, Hilbert-space inner products are linear in the first variable.
+
+\begin{definition}[Lattice]
+A \emph{lattice} in $\R^n$ is a subgroup of the form $A\Z^n$, where $A$ is an invertible
+$n\times n$ real matrix.
+\end{definition}
+
+\begin{definition}[Fundamental domain and covolume]
+Let $L\subset \R^n$ be a lattice. A measurable set $Q\subset \R^n$ is called a
+\emph{fundamental domain} for $L$ if the translates $Q+\lambda$, $\lambda\in L$, are pairwise
+disjoint up to sets of measure zero and their union is all of $\R^n$.
+
+The \emph{covolume} of $L$ is the Lebesgue volume of any fundamental domain of $L$.
+\end{definition}
+
+\begin{definition}[Density]
+If $S\subset \R^d\times \R^d$ is a lattice, its \emph{density} is
+\[
+D(S):=\frac{1}{\operatorname{covol}(S)}.
+\]
+\end{definition}
+
+\begin{definition}[Symplectic form]
+For $s=(x,\omega)$ and $s'=(x',\omega')$ in $\R^d\times \R^d$, define
+\[
+\Omega(s,s'):=x\cdot \omega'-x'\cdot \omega.
+\]
+\end{definition}
+
+\begin{definition}[Rational lattice]
+A lattice $S\subset \R^d\times \R^d$ is called \emph{rational} if
+\[
+\Omega(s,s')\in \Q
+\qquad\text{for all }s,s'\in S.
+\]
+\end{definition}
+
+\begin{definition}[Translations, modulations, and Gabor systems]
+Let $x,\omega\in \R^d$. For a measurable function $f:\R^d\to \C$ define
+\[
+T_xf(t):=f(t-x),
+\qquad
+M_\omega f(t):=e^{2\pi i\,\omega\cdot t}f(t).
+\]
+The \emph{time-frequency shift} by $(x,\omega)$ is
+\[
+\pi(x,\omega):=M_\omega T_x.
+\]
+If $f\in L^2(\R^d)$, then $T_xf$, $M_\omega f$, and $\pi(x,\omega)f$ again belong to
+$L^2(\R^d)$.
+If $g\in L^2(\R^d)$ and $S\subset \R^d\times \R^d$ is countable, the corresponding
+\emph{Gabor system} is the indexed family
+\[
+G(g,S):=(\pi(s)g)_{s\in S}.
+\]
+\end{definition}
+
+\begin{definition}[Frame]
+Let $H$ be a Hilbert space, let $I$ be a finite or countable index set, and let
+$(f_n)_{n\in I}\subset H$. The family $(f_n)_{n\in I}$ is a \emph{frame} for $H$
+if there exist constants $A,B>0$ such that
+\[
+A\|f\|_H^2\le \sum_{n\in I} |\langle f,f_n\rangle|^2\le B\|f\|_H^2
+\qquad \text{for every }f\in H.
+\]
+The constants $A$ and $B$ are called \emph{frame bounds}.
+\end{definition}
+
+\begin{definition}[Schwartz function]
+A function $g:\R^d\to \C$ is a \emph{Schwartz function} if $g$ is infinitely differentiable
+and for every pair of multiindices $\alpha,\beta$ one has
+\[
+\sup_{x\in \R^d}|x^\beta(\partial^\alpha g)(x)|<\infty.
+\]
+\end{definition}
+
+\begin{definition}[Annihilator lattice]
+If $L\subset \R^d$ is a lattice, its \emph{annihilator} is
+\[
+L^\perp:=\{\omega\in \R^d:\lambda\cdot \omega\in \Z\ \text{for every }\lambda\in L\}.
+\]
+This is the dual lattice for the pairing $(\lambda,\omega)\mapsto e^{2\pi i\,\lambda\cdot \omega}$.
+\end{definition}

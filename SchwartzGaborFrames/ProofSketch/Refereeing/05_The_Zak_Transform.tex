@@ -1,0 +1,74 @@
+\section*{Refereeing report on \texttt{Parts/05\_The\_Zak\_Transform.tex}}
+
+Overall, this section is mathematically on the right track and the main statements are
+the ones later sections need:
+\begin{itemize}
+\item the quasi-periodicity identities for the Zak transform,
+\item the orthonormal basis of characters on \(Q\times Q^*\), and
+\item the unitary extension \(Z:L^2(\R^d)\to L^2(Q\times Q^*)\).
+\end{itemize}
+
+I did not find a missing hypothesis in the \emph{statements} of Lemma~\ref{lem:zak-basic},
+Lemma~\ref{lem:characters}, or Proposition~\ref{prop:zak-unitary} as they are used later
+in the manuscript, assuming Section~3's fixed choice \(L=\Z^{d-1}\times q\Z\) is in scope.
+The main problems are proof-level gaps that would matter for a Lean-style formalization,
+especially in the smoothness argument and the surjectivity construction.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The smoothness proof of Lemma~\ref{lem:zak-basic} is missing the actual
+lattice-summability estimate.} On lines 42--50, the argument says that because \(f\) is
+Schwartz, every differentiated series converges absolutely and locally uniformly. That is
+plausible, but the proof does not supply the needed estimate:
+\[
+|\partial^\alpha f(x-\lambda)| \le C_N(1+|x-\lambda|)^{-N}
+\]
+for arbitrarily large \(N\), together with a summability bound over the lattice \(L\)
+that is uniform for \(x\) in compact sets and still survives the polynomial factor
+\((2\pi i\lambda)^\beta\). In other words, the proof currently asserts the Weierstrass
+M-test step without actually establishing it. This is the biggest analytic gap in the
+section because later use of Lemma~\ref{lem:zak-basic}(1) depends on genuine smoothness,
+not just pointwise convergence of the defining series.
+
+\item \textbf{The surjectivity proof of Proposition~\ref{prop:zak-unitary} leaves a
+null-set/measurability hole in the definition of \(f_F\).} On lines 160--180, the proof
+defines \(c_\lambda(x)\) only for those \(x\in Q\) for which \(F(x,\cdot)\in L^2(Q^*)\),
+and then immediately defines \(f_F(x-\lambda):=c_\lambda(x)\). As written, this leaves the
+exceptional \(x\)-set untreated, even though the subsequent reconstruction argument treats
+\(f_F\) as a globally defined \(L^2\)-function on \(\R^d\). The fix is standard, but it
+should be stated explicitly: either define \(c_\lambda(x)\) arbitrarily on the null set,
+or phrase the construction directly as an a.e.-defined function on the measurable pieces
+\(Q-\lambda\). Without that extra line, the proof is not fully complete as a black-box
+construction of a preimage under \(Z\).
+
+\item \textbf{The inversion step in Proposition~\ref{prop:zak-unitary} is correct only as
+an \(L^2\)-expansion, and the text should stay that precise.} On lines 186--194 the proof
+invokes ``Fourier inversion in \(L^2(Q^*)\)'' and then identifies the resulting series with
+\(Zf_F\). This is mathematically fine, but only if it is understood as equality in
+\(L^2(Q^*)\) for almost every \(x\), not as pointwise inversion. The manuscript mostly says
+that, but the step is close enough to being read pointwise that it deserves to remain
+explicit. If this is formalized, the proof should avoid any wording that suggests
+pointwise convergence of the Fourier series.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+The statements in this section are usable later as black boxes, but only with the
+earlier conventions in place:
+\begin{itemize}
+\item \(L=\Z^{d-1}\times q\Z\) and \(L^\perp=\Z^{d-1}\times q^{-1}\Z\) from Section~3,
+\item the time-frequency shift convention \(\pi(x,\omega)=M_\omega T_x\) from Section~2,
+\item and the concrete half-open fundamental domains \(Q=[0,1)^{d-1}\times[0,q)\),
+\(Q^*=[0,1)^{d-1}\times[0,1/q)\).
+\end{itemize}
+
+I did not find a missing assumption in the \emph{statements} that would stop later
+sections from citing them. The issues are in the proofs, not in the formal content of the
+lemma/proposition statements themselves.
+
+\section*{Conclusion}
+
+No statement-level mismatch was found, but the section still needs a more rigorous
+proof of smoothness and a cleaner a.e.-definition in the surjectivity argument before it
+is safe to treat Proposition~\ref{prop:zak-unitary} as fully formal.

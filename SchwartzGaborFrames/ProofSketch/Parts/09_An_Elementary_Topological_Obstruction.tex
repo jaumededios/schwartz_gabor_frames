@@ -1,0 +1,190 @@
+\section{An elementary topological obstruction}\label{sec:topological-obstruction}
+
+This section is the heart of the proof. We show that such an $F$ cannot exist.
+
+\subsection*{Step 1: normalize the vector}
+
+Define
+\[
+\psi(u,v):=\frac{F(u,v)}{\|F(u,v)\|}\in S^{2q-1}\subset \C^q.
+\]
+Since multiplication by a complex number of modulus $1$ does not change the norm,
+$\psi$ has the same periodicity law:
+\[
+\psi(u+n,v+m)=e^{2\pi i\,n\cdot v}\psi(u,v).
+\]
+
+\subsection*{Step 2: a concrete 1-form on the sphere}
+
+Write a point of $\C^q$ as $z=(z_0,\dots,z_{q-1})$.
+On the unit sphere
+\[
+S^{2q-1}:=\{z\in \C^q:|z_0|^2+\cdots+|z_{q-1}|^2=1\}
+\]
+consider the differential 1-form
+\[
+\alpha_0:=\frac{1}{2\pi i}\sum_{r=0}^{q-1}\overline{z_r}\,dz_r.
+\]
+Its exterior derivative is
+\[
+d\alpha_0=\frac{1}{2\pi i}\sum_{r=0}^{q-1} d\overline{z_r}\wedge dz_r.
+\]
+
+\begin{remark}
+The symbol $dz_r$ means the differential of the coordinate function $z_r$.
+The wedge product $\wedge$ is the antisymmetric product of differential forms.
+We only need three facts:
+\begin{enumerate}
+\item $d(\eta\wedge \theta)=d\eta\wedge \theta + (-1)^{\deg \eta}\eta\wedge d\theta$;
+\item if a differential form has degree larger than the dimension of the manifold,
+then it is automatically $0$;
+\item the integral of an exact top-degree form over a compact manifold without boundary is $0$
+(Stokes' theorem).
+\end{enumerate}
+\end{remark}
+
+Because $S^{2q-1}$ has real dimension $2q-1$, every differential form of degree $2q$ on
+$S^{2q-1}$ is zero. In particular,
+\[
+(d\alpha_0)^q=0
+\qquad\text{on }S^{2q-1}.
+\]
+
+\subsection*{Step 3: pull the form back to $\R^{2q}$}
+
+Define
+\[
+\alpha:=\psi^*\alpha_0
+=\frac{1}{2\pi i}\sum_{r=0}^{q-1}\overline{\psi_r}\,d\psi_r,
+\]
+where $\psi=(\psi_0,\dots,\psi_{q-1})$.
+Then
+\[
+d\alpha=\psi^*(d\alpha_0).
+\]
+Therefore
+\[
+(d\alpha)^q=\psi^*((d\alpha_0)^q)=0
+\qquad\text{on }\R^{2q}.
+\]
+
+\subsection*{Step 4: how $\alpha$ changes under lattice shifts}
+
+Let $n,m\in \Z^q$. Since
+\[
+\psi(u+n,v+m)=e^{2\pi i\,n\cdot v}\psi(u,v),
+\]
+we compute
+\[
+\begin{aligned}
+\alpha(u+n,v+m)
+&=\frac{1}{2\pi i}\sum_{r=0}^{q-1}
+\overline{e^{2\pi i\,n\cdot v}\psi_r(u,v)}\,
+d\bigl(e^{2\pi i\,n\cdot v}\psi_r(u,v)\bigr)\\
+&=\frac{1}{2\pi i}\sum_{r=0}^{q-1}
+\overline{\psi_r(u,v)}\,
+\bigl(2\pi i\,\psi_r(u,v)\sum_{j=1}^q n_j\,dv_j + d\psi_r(u,v)\bigr)\\
+&=\alpha(u,v)+\sum_{j=1}^q n_j\,dv_j,
+\end{aligned}
+\]
+because $\sum_{r=0}^{q-1}|\psi_r(u,v)|^2=1$.
+
+Differentiating this identity, we obtain
+\[
+d\alpha(u+n,v+m)=d\alpha(u,v).
+\]
+Thus the $2$-form $d\alpha$ is $\Z^q\times \Z^q$-periodic and descends to a smooth $2$-form on
+\[
+\T^{2q}:=(\R^q/\Z^q)\times (\R^q/\Z^q).
+\]
+We continue to denote the descended form by $d\alpha$.
+
+Hence the 1-form
+\[
+\beta:=\alpha-\sum_{j=1}^q u_j\,dv_j
+\]
+is $\Z^q\times \Z^q$-periodic, so it descends to a smooth 1-form on the torus
+\[
+\T^{2q}:=(\R^q/\Z^q)\times (\R^q/\Z^q).
+\]
+Since
+\[
+d\Bigl(\sum_{j=1}^q u_j\,dv_j\Bigr)=\sum_{j=1}^q du_j\wedge dv_j,
+\]
+we obtain on $\T^{2q}$ the identity
+\[
+d\alpha=\omega_0+d\beta,
+\qquad
+\omega_0:=\sum_{j=1}^q du_j\wedge dv_j.
+\]
+
+\subsection*{Step 5: the crucial integral}
+
+We now compare the two $2$-forms $d\alpha$ and $\omega_0$ on $\T^{2q}$.
+For $0\le t\le 1$, define
+\[
+\omega_t:=\omega_0+t\,d\beta.
+\]
+Then each $\omega_t$ is closed. Differentiate the function
+\[
+t\longmapsto \int_{\T^{2q}}\omega_t^q.
+\]
+Using the product rule for differential forms,
+\[
+\frac{d}{dt}\omega_t^q
+=q\,d\beta\wedge \omega_t^{q-1}
+=q\,d(\beta\wedge \omega_t^{q-1}),
+\]
+because $d\omega_t=0$.
+Now integrate over $\T^{2q}$ and apply Stokes' theorem:
+\[
+\frac{d}{dt}\int_{\T^{2q}}\omega_t^q
+=q\int_{\T^{2q}} d(\beta\wedge \omega_t^{q-1})
+=0.
+\]
+So the integral is constant in $t$, and therefore
+\[
+\int_{\T^{2q}}(d\alpha)^q
+=\int_{\T^{2q}}(\omega_0+d\beta)^q
+=\int_{\T^{2q}}\omega_0^q.
+\]
+
+Let us compute the right-hand side. Since
+\[
+\omega_0=\sum_{j=1}^q du_j\wedge dv_j,
+\]
+its $q$-th power is
+\[
+\omega_0^q=q!\,du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q.
+\]
+Orient $\T^{2q}$ by the volume form
+\[
+du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q.
+\]
+With this choice of orientation,
+\[
+\int_{\T^{2q}}du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q=1.
+\]
+Hence
+\[
+\int_{\T^{2q}}\omega_0^q=q!\neq 0.
+\]
+Therefore
+\[
+\int_{\T^{2q}}(d\alpha)^q=q!\neq 0.
+\]
+
+But this is impossible, because we already proved that $(d\alpha)^q=0$ pointwise.
+This contradiction shows that our original function $F$ cannot exist.
+
+\begin{proposition}\label{prop:top-obstruction}
+There is no smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+such that
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v)
+\qquad\text{for all }u,v\in \R^q,\ n,m\in \Z^q.
+\]
+\end{proposition}

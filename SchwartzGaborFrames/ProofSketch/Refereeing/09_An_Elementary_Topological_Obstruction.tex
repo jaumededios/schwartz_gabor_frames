@@ -1,0 +1,80 @@
+\section*{Refereeing report on \texttt{Parts/09\_An\_Elementary\_Topological\_Obstruction.tex}}
+
+\section*{Overall verdict}
+
+The topological obstruction is broadly correct and it is the right argument for the
+downstream contradiction. I did not find a fatal flaw in the differential-form mechanism,
+and the final proposition is stated at the right level of strength for the later use in
+Section 10.
+
+That said, there are two places where the text is not yet black-box safe:
+the final integral needs an explicit orientation convention, and the descent from
+\(\R^{2q}\) to \(\T^{2q}\) is written a little too loosely when \(d\alpha\) is first
+introduced on the quotient.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The sign/orientation normalization in the final integral is underspecified.}
+In the computation around lines 138--152, the text asserts
+\[
+\int_{\T^{2q}}du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q=1
+\]
+with the ``standard orientation'' on \(\T^{2q}\). That is only literally true if one
+chooses the interleaved orientation
+\[
+du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q
+\]
+as the orientation form. With the usual product orientation on
+\((\R^q/\Z^q)\times(\R^q/\Z^q)\),
+the same differential form differs by the sign \((-1)^{q(q-1)/2}\), so the integral is
+not always \(+1\).
+
+This does not destroy the contradiction, because the argument only needs the integral to
+be nonzero. But as written the proof fixes a sign without stating the convention, and
+that is exactly the kind of issue that can become a formalization bug later. The safe
+version is to say that \(\omega_0^q\) is a nonzero multiple of the chosen volume form,
+or to define the torus orientation explicitly before evaluating the integral.
+
+\item \textbf{The passage from periodic forms on \(\R^{2q}\) to forms on \(\T^{2q}\) is
+slightly abusive.}
+Around lines 92--104, \(\beta\) is correctly shown to be \(\Z^q\times\Z^q\)-periodic and
+therefore to descend to the torus. But the sentence
+\[
+d\alpha=\omega_0+d\beta
+\]
+on \(\T^{2q}\) is not literally well typed as written, because \(\alpha\) itself does not
+descend to the quotient. What descends is the periodic \(2\)-form \(d\alpha\), and the
+identity should be read as an identity between descended forms.
+
+This is not a mathematical error in the underlying argument, but it is a genuine
+black-box usability issue: a later reader or formalizer needs the text to say explicitly
+that \(d\alpha\) is periodic and hence defines a \(2\)-form on \(\T^{2q}\).
+
+\item \textbf{The lattice-shift computation uses integrality implicitly.}
+In lines 73--90 the phase factor is written as \(e^{2\pi i\,n\cdot v}\) even after
+shifting \(v\mapsto v+m\). This is correct only because \(n\cdot m\in\Z\), so
+\(e^{2\pi i\,n\cdot(v+m)}=e^{2\pi i\,n\cdot v}\). The computation is fine, but the
+integrality is doing real work and should be mentioned explicitly, since it is part of
+the periodicity-descent mechanism.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+The final proposition is strong enough for later use. Section 8 produces a smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+with exactly the same twisted periodicity law, so Section 10 can invoke this proposition
+without any extra hypotheses. In particular, no additional regularity, boundedness, or
+compact-support assumption is needed here.
+
+The only caveat is the orientation normalization in the proof of nonvanishing of
+\(\int_{\T^{2q}}\omega_0^q\). Once that is fixed, the proposition is perfectly matched to
+the downstream contradiction.
+
+\section*{Conclusion}
+
+No substantive gap was found in the obstruction argument itself, but the proof should be
+tightened at the orientation/sign step and at the torus-descent notation. The proposition
+is already stated at the correct strength for the later reduction.

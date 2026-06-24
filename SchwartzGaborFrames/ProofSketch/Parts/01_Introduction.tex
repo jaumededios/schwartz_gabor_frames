@@ -1,0 +1,55 @@
+\section{Introduction}\label{sec:introduction}
+
+Gabor systems are built from one function $g$ by translating it in time and modulating it
+in frequency. A natural question is:
+
+\medskip
+\emph{If a lattice in phase space has density $>1$, is that enough to guarantee the
+existence of a nice window $g$---for example a Schwartz function---whose Gabor system is a frame?}
+\medskip
+
+For arbitrary lattices the answer is known to be subtle. The purpose of this note is to show
+that even for \emph{rational} lattices the answer is \emph{no}.
+
+For the statement below, recall that
+\[
+(\pi(x,\omega)g)(t)=e^{2\pi i\,\omega\cdot t}g(t-x),
+\]
+that $G(g,S)$ denotes the family of time-frequency shifts $(\pi(s)g)_{s\in S}$,
+that $D(S)$ denotes the reciprocal covolume of a lattice $S$, and that a lattice
+$S\subset \R^d\times \R^d$ is called rational when the symplectic form
+\[
+\Omega((x,\omega),(x',\omega')):=x\cdot \omega'-x'\cdot \omega
+\]
+takes rational values on $S\times S$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge 2$ and let $q\in\{2,\dots,d\}$. Define
+\[
+\Lambda_q:=\Z^d\times\bigl(\Z^{d-1}\times q^{-1}\Z\bigr)\subset \R^d\times \R^d.
+\]
+Then:
+\begin{enumerate}
+\item $\Lambda_q$ is a rational lattice;
+\item its density is $D(\Lambda_q)=q>1$;
+\item for no Schwartz function $g\in \cS(\R^d)$ is the Gabor system
+\[
+G(g,\Lambda_q):=(\pi(s)g)_{s\in \Lambda_q}
+\]
+a frame for $L^2(\R^d)$.
+\end{enumerate}
+\end{theorem}
+
+The proof has two main parts.
+
+\begin{enumerate}
+\item We rewrite the one-window Gabor system on $\Lambda_q$ as a critical-density
+$q$-window Gabor system. The Zak transform turns the frame inequalities into pointwise
+bounds on a certain function.
+\item Those bounds produce a smooth nonvanishing map
+\[
+F:\R^{2q}\to \C^q
+\]
+with a twisted periodicity law. We show that such a map cannot exist by converting the
+twist into an explicit differential-form computation on a torus.
+\end{enumerate}

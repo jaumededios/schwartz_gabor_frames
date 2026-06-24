@@ -1,0 +1,85 @@
+\section{Rescaled coordinates and a nonvanishing vector-valued function}\label{sec:rescaled-coordinates}
+
+Introduce rescaled coordinates
+\[
+u_i=x_i,\quad v_i=\omega_i\quad (1\le i\le d-1),
+\qquad
+u_d=\frac{x_d}{q},\quad v_d=q\omega_d.
+\]
+Equivalently,
+\[
+x(u)=(u_1,\dots,u_{d-1},qu_d),
+\qquad
+\omega(v)=(v_1,\dots,v_{d-1},v_d/q).
+\]
+
+For $0\le r<q$, define
+\[
+\widetilde s_r(u,v):=Zh_r(x(u),\omega(v)).
+\]
+For $n,m\in \Z^d$, set
+\[
+\lambda(n):=(n_1,\dots,n_{d-1},qn_d)\in L,
+\qquad
+\mu(m):=(m_1,\dots,m_{d-1},m_d/q)\in L^\perp.
+\]
+Then
+\[
+x(u+n)=x(u)+\lambda(n),
+\qquad
+\omega(v+m)=\omega(v)+\mu(m),
+\]
+and Lemma \ref{lem:zak-basic} gives
+\[
+\widetilde s_r(u+n,v+m)=e^{2\pi i\,n\cdot v}\widetilde s_r(u,v).
+\]
+
+Because $q\le d$, we may embed $\R^q$ into $\R^d$ by
+\[
+\iota(u_1,\dots,u_q):=(u_1,\dots,u_q,0,\dots,0).
+\]
+Now restrict to the first $q$ coordinates and freeze the remaining $d-q$ coordinates at $0$.
+For $u,v\in \R^q$, define
+\[
+F_r(u,v):=\widetilde s_r(\iota(u),\iota(v)).
+\]
+
+Then the vector-valued function
+\[
+F(u,v):=(F_0(u,v),\dots,F_{q-1}(u,v))\in \C^q
+\]
+satisfies the following two properties:
+
+\begin{enumerate}
+\item for every $n,m\in \Z^q$,
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v);
+\]
+\item $F(u,v)\neq 0$ for every $(u,v)\in \R^q\times \R^q$.
+\end{enumerate}
+
+The second property holds because
+\[
+\sum_{r=0}^{q-1}|F_r(u,v)|^2
+=
+m_g(x(\iota(u)),\omega(\iota(v))),
+\]
+and the right-hand side is strictly positive everywhere.
+
+\begin{proposition}\label{prop:twisted-map}
+Assume that there exists $g\in \cS(\R^d)$ such that $G(g,\Lambda_q)$ is a frame.
+Then there exists a smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+with the twisted periodicity law
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v).
+\]
+\end{proposition}
+
+\begin{proof}
+The map $F$ is smooth because each $\widetilde s_r$ is smooth.
+For $n,m\in \Z^q$, identify $\iota(n)$ and $\iota(m)$ with zero-padded elements of $\Z^d$.
+Then the periodicity law is exactly property (1) above, and nonvanishing is property (2).
+\end{proof}

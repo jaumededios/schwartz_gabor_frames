@@ -1,0 +1,70 @@
+\section*{Referee report on \texttt{Parts/10\_Conclusion.tex}}
+
+\section*{Overall verdict}
+
+I did not find a substantive mathematical error in the conclusion section. The final contradiction
+is built from the earlier sections in the expected way:
+
+\begin{itemize}
+\item Proposition~\ref{prop:basic-lattice} supplies rationality and density \(D(\Lambda_q)=q>1\).
+\item Proposition~\ref{prop:reduction} and Proposition~\ref{prop:frame-criterion} reduce the frame
+hypothesis to the pointwise Zak-transform bounds used in Sections~\ref{sec:frame-assumption} and
+\ref{sec:rescaled-coordinates}.
+\item Proposition~\ref{prop:top-obstruction} rules out the resulting twisted-periodic nonvanishing
+map \(F:\R^{2q}\to\C^q\setminus\{0\}\).
+\end{itemize}
+
+The argument is logically consistent with the stated hypotheses of the main theorem.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The last sentence is mathematically equivalent to the theorem, but it is slightly less
+exact than the theorem statement.}  
+Lines 24--25 conclude that no Schwartz function \(g\) can ``generate a Gabor frame
+\(G(g,\Lambda_q)\).'' The theorem in Section~\ref{sec:introduction} is more precise: it says that
+for no \(g\in\cS(\R^d)\) is \(G(g,\Lambda_q)\) a frame for \(L^2(\R^d)\).
+
+This is not a mathematical mistake, because in this manuscript ``Gabor frame'' clearly means a
+frame for \(L^2(\R^d)\), and the definition of \(G(g,\Lambda_q)\) already fixes the system. But if
+this section is meant to be the final black-box proof of Theorem~\ref{thm:main}, it would be better
+to mirror the theorem exactly and say:
+\[
+\text{for no Schwartz }g\in\cS(\R^d)\text{ is }G(g,\Lambda_q)\text{ a frame for }L^2(\R^d).
+\]
+As written, the conclusion is slightly compressed and relies on the reader remembering the ambient
+Hilbert space from earlier.
+
+\item \textbf{The proof implicitly uses the hypothesis \(q\le d\) from the theorem, but this is only
+visible through Section~\ref{sec:rescaled-coordinates}.}  
+The construction of \(F\) in Section~\ref{sec:rescaled-coordinates} restricts to the first \(q\)
+coordinates and then sets the remaining coordinates to \(0\). That step is only legitimate because
+the theorem assumes \(q\in\{2,\dots,d\}\).
+
+This is not a gap in the theorem-level proof, since the assumption is indeed part of the theorem
+statement. However, the conclusion section itself does not restate it, so the dependency is
+indirect. If the section were ever extracted and reused on its own, the reader would need to know
+where the \(q\le d\) condition entered.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+The cited earlier results are being used in a way that matches their statements.
+
+\begin{itemize}
+\item Proposition~\ref{prop:basic-lattice} really does give both rationality and density \(q>1\).
+\item Proposition~\ref{prop:reduction} really does identify the original one-window system with the
+\(q\)-window system over \(L\times L^\perp\).
+\item Proposition~\ref{prop:frame-criterion} is exactly the right criterion for converting the frame
+hypothesis into a lower/upper pointwise bound on the Zak-transform energy.
+\item Section~\ref{sec:rescaled-coordinates} really does produce the nonvanishing twisted-periodic
+map \(F:\R^{2q}\to\C^q\setminus\{0\}\) needed for Proposition~\ref{prop:top-obstruction}.
+\end{itemize}
+
+I did not find any missing assumption in the cited statements that would invalidate the proof.
+
+\section*{Conclusion}
+
+The section is mathematically sound. The only issues I found are presentation-level exactness issues:
+the final negation of the theorem is slightly compressed, and the dependence on \(q\le d\) is
+implicit via the earlier coordinate restriction. Neither problem breaks the argument.

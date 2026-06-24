@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\section*{Adversarial Referee Report on \texttt{Sketch/main.tex}}
+
+I reviewed the manuscript as a black-box argument chain, focusing on statement-level dependencies, forward references, and anything that could confuse a downstream formalization or a human reader. I did not find a fatal mathematical gap in the core proof outline, but I did find one integration issue that should be fixed before the note is considered polished.
+
+\subsection*{Main finding}
+
+\paragraph{1. The Introduction uses notation before it is defined.}
+In \texttt{Sketch/Parts/01\_Introduction.tex:14--27}, the theorem statement already uses \(\pi(s)\), \(G(g,\Lambda_q)\), the words ``rational lattice'', ``density'', and ``Schwartz function'' before the manuscript has introduced those notions. The actual definitions only appear later in \texttt{Sketch/Parts/02\_Basic\_Definitions.tex:38--53} and \texttt{Sketch/Parts/02\_Basic\_Definitions.tex:16--30}.
+
+This is not a mathematical contradiction, but it is a real manuscript integration problem. A reader encountering the theorem in the order given by \texttt{main.tex} must either guess the meaning of \(\pi\) and the Gabor-system notation or read ahead. For a proof that is meant to be self-contained, the theorem statement should either move after the basic definitions or briefly restate the needed notation locally.
+
+\subsection*{Secondary checks}
+
+\begin{itemize}
+\item The internal labels that are actually used in the proof chain appear consistent on inspection: \texttt{thm:main}, \texttt{prop:basic-lattice}, \texttt{prop:reduction}, \texttt{prop:frame-criterion}, \texttt{lem:zak-basic}, \texttt{lem:characters}, \texttt{prop:zak-unitary}, \texttt{prop:top-obstruction}, and the section labels referenced from the conclusion are all present.
+\item I did not spot an obvious unmatched theorem/proof environment in the included parts by inspection.
+\item I could not run a full TeX build in this environment because no TeX compiler was installed here, so this report is limited to source inspection.
+\end{itemize}
+
+\subsection*{Overall assessment}
+
+The proof architecture is coherent: the lattice reduction, Zak-transform step, frame criterion, and topological obstruction line up in the intended order. The main issue I found is presentational and integration-related rather than logical. Fixing the forward references in the Introduction would make the manuscript substantially cleaner and easier to verify.
+
+\end{document}

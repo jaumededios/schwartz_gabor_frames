@@ -1,0 +1,40 @@
+\section*{Referee report on Section 11: \texttt{The Smallest Concrete Example}}
+
+This section is mathematically consistent with the main theorem, but it is much weaker
+than the title suggests. The displayed example
+\[
+d=2,\qquad q=2,\qquad \Lambda_2=\Z^2\times\left(\Z\times \tfrac12\Z\right)
+\]
+is indeed the specialization of the family from Theorem~\ref{thm:main} to the smallest
+allowed parameters. In particular:
+\begin{itemize}
+\item Proposition~\ref{prop:basic-lattice} gives that this lattice is rational and has
+density $D(\Lambda_2)=2$.
+\item Theorem~\ref{thm:main} then implies that no Schwartz window
+$g\in \cS(\R^2)$ can make $G(g,\Lambda_2)$ into a frame for $L^2(\R^2)$.
+\end{itemize}
+
+So the concrete counterexample itself is fine. The issue is the phrase
+\emph{``The smallest concrete example''}. Nothing in the section, and nothing in the
+preceding theorem, proves any genuine minimality statement. In particular:
+\begin{itemize}
+\item The theorem only produces a \emph{family} of counterexamples with $d\ge 2$ and
+$2\le q\le d$.
+\item Choosing $d=2$ and $q=2$ gives the smallest admissible parameters within that
+family, but it does \emph{not} establish that this is the smallest possible counterexample
+among all rational lattices of density $>1$.
+\item If ``smallest'' is intended in any absolute sense, that claim is unsupported and
+should be removed or explicitly weakened to something like ``the first instance of our
+family'' or ``the smallest parameter choice in Theorem~\ref{thm:main}.''.
+\end{itemize}
+
+The concluding sentence
+\[
+\text{``every rational lattice of density $>1$ admits a Schwartz Gabor frame window''}
+\]
+is correctly negated by the theorem, but again this is a theorem-level consequence rather
+than something established within the section itself. If the section is meant to be
+standalone, it should cite Theorem~\ref{thm:main} explicitly.
+
+Overall assessment: the mathematical example is correct, but the section title
+overstates what is actually proved.

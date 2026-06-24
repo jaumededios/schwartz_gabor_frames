@@ -1,0 +1,49 @@
+\section*{Refereeing report on \texttt{Parts/04\_Reduction\_to\_a\_Critical\_Multiwindow\_System.tex}}
+
+\section*{Overall verdict}
+
+I did not find a substantive mathematical error in this section. The reduction is the standard
+coset-decomposition argument one expects here: the one-window Gabor family over
+\(\Lambda_q=\Z^d\times L^\perp\) is rewritten as a \(q\)-window system over the critical-density
+lattice \(L\times L^\perp\), with windows \(h_r=T_{re_d}g\).
+
+The proposition is strong enough for later use as a black box. In particular, the later Zak-transform
+section only needs the exact equality of the indexed families, and the section provides that.
+
+\section*{Checks performed}
+
+\begin{enumerate}
+\item The coset decomposition \(\Z^d=\bigsqcup_{r=0}^{q-1}(re_d+L)\) is correct for
+\(L=\Z^{d-1}\times q\Z\), and the decomposition is unique.
+\item The identity
+\[
+\pi(\lambda+re_d,\mu)g=\pi(\lambda,\mu)(T_{re_d}g)
+\]
+is correct with the convention \(\pi(x,\omega)=M_\omega T_x\).
+\item The conclusion that the original family and the \(q\)-window family are the same up to
+reindexing is correct, so the frame property is preserved.
+\item The remark that \(L\times L^\perp\) has covolume \(1\) is correct, assuming the standard
+product formula for covolumes of direct-product lattices.
+\end{enumerate}
+
+\section*{Findings}
+
+I did not find any missing hypothesis, sign mistake, or hidden phase factor in the reduction.
+The section is terse, but the terseness is not hiding a logical gap.
+
+One small presentation point: the proof says the two families are ``exactly the same.'' That is
+mathematically fine, but the intended meaning is equality after the canonical bijection
+\((\lambda,r,\mu)\mapsto(\lambda+re_d,\mu)\). Making that bijection explicit would help later readers
+who want to use the statement mechanically, but it is not a correctness issue.
+
+\section*{Black-box use check}
+
+The proposition is formulated at the right level for downstream use. It does not assume Schwartz
+regularity, so it applies to any \(g\in L^2(\R^d)\), and it gives the exact indexing needed to pass to
+the critical multiwindow system. Nothing later in the manuscript appears to need a stronger statement
+than the one already written here.
+
+\section*{Conclusion}
+
+No substantive issue found in this section. The reduction is logically sound and sufficiently strong
+for the later Zak-transform and frame-criterion arguments.

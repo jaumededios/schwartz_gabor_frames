@@ -1,0 +1,21 @@
+\section{Conclusion}\label{sec:conclusion}
+
+We can now finish the proof of Theorem \ref{thm:main}.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Proposition \ref{prop:basic-lattice}, the lattice $\Lambda_q$ is rational and has density
+$D(\Lambda_q)=q>1$.
+
+Suppose, toward a contradiction, that there exists $g\in \cS(\R^d)$ such that
+$G(g,\Lambda_q)$ is a frame. By Proposition \ref{prop:reduction},
+Proposition \ref{prop:frame-criterion}, and Proposition \ref{prop:twisted-map},
+this assumption produces a smooth map $F:\R^{2q}\to \C^q\setminus\{0\}$ with
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v)
+\qquad (n,m\in \Z^q).
+\]
+But Proposition \ref{prop:top-obstruction} says that no such map exists.
+
+This contradiction proves that for no Schwartz function $g\in \cS(\R^d)$ is
+$G(g,\Lambda_q)$ a frame for $L^2(\R^d)$.
+\end{proof}

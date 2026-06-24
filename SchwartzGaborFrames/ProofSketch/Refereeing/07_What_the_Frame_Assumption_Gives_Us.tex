@@ -1,0 +1,69 @@
+\section*{Referee report on \texttt{Sketch/Parts/07\_What\_the\_Frame\_Assumption\_Gives\_Us.tex}}
+
+\section*{Overall verdict}
+
+I did not find a fatal mathematical error in this section. The chain
+
+\begin{itemize}
+\item Proposition~\ref{prop:reduction} turns the one-window frame hypothesis into a \(q\)-window system;
+\item Proposition~\ref{prop:frame-criterion} gives the almost-everywhere bounds
+\[
+A\le m_g(x,\omega)\le B;
+\]
+\item Lemma~\ref{lem:zak-basic} gives smoothness and quasi-periodicity of the Zak transforms;
+\item continuity then upgrades the lower bound from almost everywhere to everywhere on the quotient torus.
+\end{itemize}
+
+is correct as written. The final conclusion \(m_g>0\) everywhere is justified once one remembers that the lower frame bound \(A\) is strictly positive.
+
+The only concerns I found are minor rigor/presentation issues around the measure on the quotient torus and one compressed periodicity step. They do not change the conclusion, but they should be made explicit if this section is to serve as a clean black box for later steps.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The lower-bound upgrade is mathematically correct, but the measure space is only implicit.}  
+Lines 23--35 argue that \(m_g\ge A\) almost everywhere on \(Q\times Q^*\) and therefore \(m_g\ge A\) everywhere on
+\[
+X=(\mathbb R^d/L)\times(\mathbb R^d/L^\perp).
+\]
+That argument is sound, but it quietly changes the ambient measure space from the fundamental domain \(Q\times Q^*\) to the quotient torus \(X\). For a fully black-box statement, it should be said explicitly that the almost-everywhere statement is with respect to the Haar/Lebesgue measure induced on \(X\), or equivalently that one identifies \(X\) with the fundamental domain \(Q\times Q^*\) up to null sets.
+
+The proof also uses the fact that every nonempty open set in \(X\) has positive measure. That is true, but it is a topological-measure fact about the torus, not something stated earlier in the section. It would be safer to name that measure explicitly.
+
+\item \textbf{The lattice-periodicity statement is correct, but the derivation is elided.}  
+Line 20 states
+\[
+|Zh_r(x+\lambda,\omega+\mu)|=|Zh_r(x,\omega)|
+\qquad(\lambda\in L,\ \mu\in L^\perp),
+\]
+and attributes it to Lemma~\ref{lem:zak-basic}. Lemma~\ref{lem:zak-basic} gives the separate relations
+\[
+Zh_r(x+\lambda,\omega)=e^{2\pi i\,\lambda\cdot\omega}Zh_r(x,\omega),
+\qquad
+Zh_r(x,\omega+\mu)=Zh_r(x,\omega),
+\]
+so the combined statement is obtained by applying both and using \(\lambda\cdot\mu\in\mathbb Z\). That is a short derivation, but it is not literally stated in the lemma. This is not a logical gap, but the proof is slightly compressed at exactly the point where the periodicity of \(m_g\) is being established.
+
+\item \textbf{The final global positivity statement is fine, but it implicitly switches back from \(X\) to \(\mathbb R^{2d}\).}  
+Line 39 concludes
+\[
+m_g(x,\omega)>0 \qquad \text{for every }(x,\omega)\in\mathbb R^d\times\mathbb R^d.
+\]
+This follows from the previous step because \(m_g\ge A>0\) on \(X\) and \(m_g\) is \(L\times L^\perp\)-periodic. The reasoning is correct, but the text never explicitly says that the bound on \(X\) is being lifted back to the ambient space via periodicity. A reader who is not tracking the quotient picture closely could miss that step.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+The section uses the earlier results correctly.
+
+\begin{itemize}
+\item Proposition~\ref{prop:reduction} is used only for the identification of the original Gabor system with the \(q\)-window system.
+\item Proposition~\ref{prop:frame-criterion} is used exactly for its pointwise bound \(A\le m_g\le B\) almost everywhere.
+\item Lemma~\ref{lem:zak-basic} is used only for smoothness and the quasi-periodicity of \(Zh_r\).
+\end{itemize}
+
+I did not find a missing hypothesis in any cited statement that would invalidate the argument in this section. The only thing that should be made more explicit for future reuse is the measure/quotient identification mentioned above.
+
+\section*{Conclusion}
+
+This section is mathematically sound. The proof of pointwise positivity is complete once one interprets the almost-everywhere bound on the quotient torus correctly. If the authors want the section to be fully robust as a black box, they should spell out the induced measure on \(X\) and expand the one-line periodicity claim into the two separate Zak periodicities plus \(\lambda\cdot\mu\in\mathbb Z\).

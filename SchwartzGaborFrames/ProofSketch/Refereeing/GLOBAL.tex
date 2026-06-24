@@ -1,0 +1,134 @@
+\section*{Global refereeing report}
+
+\subsection*{Overall assessment}
+
+I did not find a fatal contradiction in the overall proof strategy. The manuscript's main
+line
+\[
+\Lambda_q \rightsquigarrow \text{critical multiwindow system} \rightsquigarrow
+\text{Zak-transform lower bound} \rightsquigarrow
+\text{twisted-periodic nonvanishing map} \rightsquigarrow
+\text{topological obstruction}
+\]
+is coherent, and the final contradiction in Section~10 matches the intended theorem.
+
+The strongest problems are not in the high-level idea but in proof completeness and
+black-box packaging. If the goal is later Lean verification, the main risks are concentrated
+in Sections~05 and~06, with secondary formalization hazards in Sections~08 and~09.
+
+\subsection*{Findings}
+
+\begin{enumerate}
+\item \textbf{The analytic core still has real proof-completeness gaps.}
+
+The most serious issues are in
+\texttt{Parts/05\_The\_Zak\_Transform.tex} and
+\texttt{Parts/06\_The\_Frame\_Criterion\_at\_Critical\_Density.tex}.
+In Section~05, the smoothness proof of Lemma~\ref{lem:zak-basic} (lines 41--50) asserts
+absolute and locally uniform convergence of the differentiated lattice series without
+writing the summability estimate that makes the Weierstrass-type argument go through.
+Later in the same file, the surjectivity proof of Proposition~\ref{prop:zak-unitary}
+(lines 160--196) leaves an almost-everywhere definition hole in the construction of
+\(f_F\).
+
+In Section~06, the proof uses ``bounded on the compact set \(Q\times Q^*\)'' even though
+\(Q\times Q^*\) is half-open and therefore not compact (lines 27--29), relies on an
+unstated inner-product convention in the identity
+\[
+\langle Zf,e_{\lambda,\mu}Zh_r\rangle
+=\langle Zf\,\overline{Zh_r},e_{\lambda,\mu}\rangle
+\]
+(lines 31--36), and compresses the measure-theoretic converse
+\[
+A\|F\|_2^2\le \int |F|^2m_h\le B\|F\|_2^2
+\quad\forall F
+\]
+to the a.e.\ bounds on \(m_h\) without spelling out the level-set argument
+(lines 53--58).
+
+These are the closest things to substantive referee findings in the manuscript.
+
+\item \textbf{The transition from the Zak side to the topological obstruction is sound in
+idea but under-specified in coordinates and descent language.}
+
+Section~07 correctly upgrades the almost-everywhere lower bound to pointwise positivity,
+but the proof implicitly changes between \(Q\times Q^*\), the quotient torus
+\[
+X=(\R^d/L)\times(\R^d/L^\perp),
+\]
+and \(\R^{2d}\) without always naming the measure or the periodic lift explicitly
+(lines 23--40).
+
+Section~08 then uses that stronger pointwise positivity, together with an implicit
+embedding of \(\Z^q\) into \(L\) and \(L^\perp\), to define the \(2q\)-dimensional slice
+(lines 20--31, 49--55). The zero-padding and coordinate freezing are mathematically
+reasonable, but they are not black-box safe as written.
+
+Section~09 has the same flavor of issue on the obstruction side: \(\beta\) is shown to
+descend to \(\T^{2q}\), but the identity
+\[
+d\alpha=\omega_0+d\beta
+\]
+is then written on the torus even though \(\alpha\) itself does not descend (lines 92--105).
+The final integral computation also fixes the sign of
+\[
+\int_{\T^{2q}}du_1\wedge dv_1\wedge\cdots\wedge du_q\wedge dv_q
+\]
+without first fixing the orientation convention that makes it \(+1\) rather than merely
+nonzero (lines 133--156).
+
+\item \textbf{The manuscript is not yet fully black-box safe at the definition and section
+interface level.}
+
+In \texttt{main.tex}, the reading order presents the main theorem before the definitions
+of ``rational lattice'', ``density'', ``Schwartz function'', \(\pi(x,\omega)\), and the
+Gabor-system notation. The theorem is readable to an expert, but not self-contained in the
+document order.
+
+More importantly, the definitions section itself leaves several conventions implicit:
+the Gabor system is written as a set rather than an indexed family
+(\texttt{Parts/02\_Basic\_Definitions.tex}, lines 49--53),
+the frame definition allows an arbitrary index set without explaining how the sum is
+interpreted (lines 56--63),
+and the Schwartz definition is informal relative to the estimates later used in the Zak
+section (lines 66--68).
+
+There is also no single proposition summarizing the output of Sections~07--08. As a result,
+Section~10 proves the theorem by citing two propositions and then ``the constructions in
+Sections~\ref{sec:frame-assumption} and~\ref{sec:rescaled-coordinates}''
+(\texttt{Parts/10\_Conclusion.tex}, lines 10--13), which is weaker than a clean black-box
+statement would be.
+
+\item \textbf{Several expository claims overstate what is proved or how elementary the
+presentation is.}
+
+The abstract overstates the prerequisite level when it says the proof only needs
+multivariable calculus, linear algebra, and the definition of a Hilbert-space frame.
+The introduction's roadmap describes the obstruction as producing ``\(q\) smooth
+complex-valued functions on a torus'', whereas the real object is a twisted-periodic map on
+\(\R^{2q}\) that only becomes a torus statement after additional work
+(\texttt{Parts/01\_Introduction.tex}, lines 33--39).
+The title of Section~11, ``The smallest concrete example'', is also stronger than what is
+actually shown: the section only gives the smallest parameter choice in the paper's family,
+not a globally minimal counterexample.
+
+\item \textbf{The bibliography split is structurally present but substantively empty.}
+
+\texttt{Sketch/Bibliography.tex} is only a placeholder comment. This does not currently
+break the manuscript because there are no citation commands anywhere else, but the end matter
+is incomplete and will have to be replaced as soon as references are introduced.
+\end{enumerate}
+
+\subsection*{Bottom line}
+
+If I were triaging this for the next round, I would treat the following as the priority
+repairs:
+\begin{enumerate}
+\item make Sections~05 and~06 fully rigorous;
+\item make the Section~08/09 coordinate embeddings and torus descent explicit;
+\item tighten the definitions in Section~02 so later sections can genuinely use them as
+black boxes;
+\item add one labeled proposition encapsulating the output of the frame assumption before
+the topological obstruction;
+\item clean up the overstatements in the abstract, introduction, and Section~11 title.
+\end{enumerate}

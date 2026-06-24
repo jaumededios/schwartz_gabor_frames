@@ -1,0 +1,225 @@
+\section{The Zak transform}\label{sec:zak-transform}
+
+Define
+\[
+Q=[0,1)^{d-1}\times [0,q),
+\qquad
+Q^*=[0,1)^{d-1}\times [0,1/q).
+\]
+Then $Q$ is a fundamental domain for $L$ and $Q^*$ is a fundamental domain for $L^\perp$.
+
+\begin{definition}[Zak transform]
+For $f\in \cS(\R^d)$ define
+\[
+(Zf)(x,\omega):=
+q^{1/2}\sum_{\lambda\in L} f(x-\lambda)e^{2\pi i\,\lambda\cdot \omega},
+\qquad x,\omega\in \R^d.
+\]
+\end{definition}
+
+The next lemma lists the three basic properties that we need.
+
+\begin{lemma}\label{lem:zak-basic}
+Let $f\in \cS(\R^d)$.
+\begin{enumerate}
+\item $Zf$ is a smooth function on $\R^d\times \R^d$.
+\item For every $\lambda_0\in L$ and $\mu_0\in L^\perp$,
+\[
+Zf(x+\lambda_0,\omega)=e^{2\pi i\,\lambda_0\cdot \omega}Zf(x,\omega),
+\]
+\[
+Zf(x,\omega+\mu_0)=Zf(x,\omega).
+\]
+\item For every $\lambda\in L$ and $\mu\in L^\perp$,
+\[
+Z(\pi(\lambda,\mu)f)(x,\omega)
+=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)}Zf(x,\omega).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix multiindices $\alpha,\beta$ and a compact set $K\subset \R^d$. Since $f$ is Schwartz,
+for every integer $N\ge 0$ there exists a constant $C_{\alpha,N}$ such that
+\[
+|(\partial^\alpha f)(y)|\le C_{\alpha,N}(1+|y|)^{-N}
+\qquad (y\in \R^d).
+\]
+Choose $R\ge 0$ such that $|x|\le R$ for every $x\in K$, and choose $N>d+|\beta|+1$.
+For $x\in K$ and $\lambda\in L$, the triangle inequality gives
+\[
+1+|\lambda|\le 1+|x|+|x-\lambda|\le (1+R)(1+|x-\lambda|).
+\]
+Therefore
+\[
+\begin{aligned}
+|(2\pi i\lambda)^\beta(\partial^\alpha f)(x-\lambda)|
+&\le (2\pi)^{|\beta|}|\lambda|^{|\beta|}C_{\alpha,N}(1+|x-\lambda|)^{-N}\\
+&\le C_{K,\alpha,\beta}(1+|\lambda|)^{|\beta|-N}
+\le C_{K,\alpha,\beta}(1+|\lambda|)^{-d-1},
+\end{aligned}
+\]
+where $C_{K,\alpha,\beta}$ is independent of $x\in K$.
+Because $L=\Z^{d-1}\times q\Z$ is a full-rank lattice, the series
+\[
+\sum_{\lambda\in L}(1+|\lambda|)^{-d-1}
+\]
+converges. Hence every differentiated series
+\[
+\partial_x^\alpha\partial_\omega^\beta Zf(x,\omega)
+=
+q^{1/2}\sum_{\lambda\in L}
+(2\pi i\lambda)^\beta(\partial^\alpha f)(x-\lambda)e^{2\pi i\,\lambda\cdot \omega}
+\]
+converges absolutely and uniformly for $x\in K$, locally uniformly in $(x,\omega)$.
+Therefore term-by-term differentiation is justified and $Zf$ is smooth.
+
+For the first periodicity relation,
+\[
+\begin{aligned}
+Zf(x+\lambda_0,\omega)
+&=q^{1/2}\sum_{\lambda\in L}f(x+\lambda_0-\lambda)e^{2\pi i\,\lambda\cdot \omega}\\
+&=q^{1/2}\sum_{\kappa\in L}f(x-\kappa)e^{2\pi i\,(\kappa+\lambda_0)\cdot \omega}\\
+&=e^{2\pi i\,\lambda_0\cdot \omega}Zf(x,\omega),
+\end{aligned}
+\]
+where $\kappa=\lambda-\lambda_0$.
+
+For the second periodicity relation, note that if $\mu_0\in L^\perp$, then
+$\lambda\cdot \mu_0\in \Z$ for every $\lambda\in L$, so
+\[
+e^{2\pi i\,\lambda\cdot (\omega+\mu_0)}=e^{2\pi i\,\lambda\cdot \omega}.
+\]
+Hence $Zf(x,\omega+\mu_0)=Zf(x,\omega)$.
+
+Finally,
+\[
+\begin{aligned}
+Z(\pi(\lambda,\mu)f)(x,\omega)
+&=q^{1/2}\sum_{\nu\in L} e^{2\pi i\,\mu\cdot (x-\nu)}f(x-\nu-\lambda)e^{2\pi i\,\nu\cdot \omega}\\
+&=e^{2\pi i\,\mu\cdot x}
+q^{1/2}\sum_{\nu\in L} f(x-\nu-\lambda)e^{2\pi i\,\nu\cdot \omega},
+\end{aligned}
+\]
+and because $\mu\in L^\perp$, we have $\mu\cdot \nu\in \Z$, so no extra factor appears.
+Now substitute $\kappa=\nu+\lambda$ to get
+\[
+\begin{aligned}
+Z(\pi(\lambda,\mu)f)(x,\omega)
+&=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)}
+q^{1/2}\sum_{\kappa\in L}f(x-\kappa)e^{2\pi i\,\kappa\cdot \omega}\\
+&=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)}Zf(x,\omega).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:characters}
+The functions
+\[
+e_{\lambda,\mu}(x,\omega):=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)},
+\qquad \lambda\in L,\ \mu\in L^\perp,
+\]
+form an orthonormal basis of $L^2(Q\times Q^*)$.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+\lambda=(n_1,\dots,n_{d-1},qn_d),\qquad
+\mu=(m_1,\dots,m_{d-1},m_d/q),
+\]
+with $m,n\in \Z^d$. Introduce rescaled coordinates
+\[
+u_i=x_i,\quad v_i=\omega_i\quad (1\le i\le d-1),
+\qquad
+u_d=\frac{x_d}{q},\quad v_d=q\omega_d.
+\]
+Then $(x,\omega)\in Q\times Q^*$ corresponds exactly to $(u,v)\in [0,1)^{2d}$.
+The Jacobian of this change of variables is $1$, so it preserves Lebesgue measure.
+Also
+\[
+\mu\cdot x-\lambda\cdot \omega = m\cdot u-n\cdot v.
+\]
+Thus $e_{\lambda,\mu}$ becomes the standard Fourier character
+\[
+e^{2\pi i(m\cdot u-n\cdot v)}
+\]
+on the cube $[0,1)^{2d}$. The standard Fourier characters form an orthonormal basis of
+$L^2([0,1)^{2d})$, so the functions $e_{\lambda,\mu}$ form an orthonormal basis of
+$L^2(Q\times Q^*)$.
+\end{proof}
+
+\begin{proposition}\label{prop:zak-unitary}
+The Zak transform extends uniquely to a unitary operator
+\[
+Z:L^2(\R^d)\to L^2(Q\times Q^*).
+\]
+\end{proposition}
+
+\begin{proof}
+We first prove that $Z$ is an isometry on $\cS(\R^d)$.
+Fix $f\in \cS(\R^d)$ and fix $x\in Q$. The functions
+\[
+q^{1/2}e^{2\pi i\,\lambda\cdot \omega},\qquad \lambda\in L,
+\]
+form an orthonormal basis of $L^2(Q^*)$. Therefore Parseval's identity gives
+\[
+\int_{Q^*}|Zf(x,\omega)|^2\,d\omega
+=\sum_{\lambda\in L}|f(x-\lambda)|^2.
+\]
+Now integrate over $x\in Q$:
+\[
+\int_Q\int_{Q^*}|Zf(x,\omega)|^2\,d\omega\,dx
+=\int_Q \sum_{\lambda\in L}|f(x-\lambda)|^2\,dx.
+\]
+The sets $Q-\lambda$, $\lambda\in L$, partition $\R^d$, so the right-hand side equals
+\[
+\int_{\R^d}|f(t)|^2\,dt.
+\]
+Thus $Z$ is an isometry on $\cS(\R^d)$, and since $\cS(\R^d)$ is dense in $L^2(\R^d)$,
+$Z$ extends uniquely to an isometry
+\[
+Z:L^2(\R^d)\to L^2(Q\times Q^*).
+\]
+
+It remains to prove surjectivity. Let $F\in L^2(Q\times Q^*)$. By Fubini's theorem,
+for almost every $x\in Q$ the function $\omega\mapsto F(x,\omega)$ belongs to $L^2(Q^*)$.
+Let $E\subset Q$ be the full-measure set of such $x$. For $\lambda\in L$, define
+\[
+c_\lambda(x):=
+\begin{cases}
+q^{1/2}\int_{Q^*}F(x,\omega)e^{-2\pi i\,\lambda\cdot \omega}\,d\omega,& x\in E,\\
+0,& x\in Q\setminus E.
+\end{cases}
+\]
+For fixed $\lambda$, the map $x\mapsto c_\lambda(x)$ is measurable. For almost every $x$,
+the numbers $c_\lambda(x)$ are exactly the Fourier coefficients of $F(x,\cdot)$ with respect
+to the orthonormal basis $\{q^{1/2}e^{2\pi i\,\lambda\cdot \omega}\}_{\lambda\in L}$.
+So Parseval gives
+\[
+\sum_{\lambda\in L}|c_\lambda(x)|^2=\int_{Q^*}|F(x,\omega)|^2\,d\omega
+\qquad\text{for almost every }x\in Q.
+\]
+Define a function $f_F$ on $\R^d$ by
+\[
+f_F(x-\lambda):=c_\lambda(x),
+\qquad x\in Q,\ \lambda\in L.
+\]
+This is well defined almost everywhere because the sets $Q-\lambda$ partition $\R^d$.
+Integrating the previous identity in $x$ shows that $f_F\in L^2(\R^d)$ and
+\[
+\|f_F\|_{L^2(\R^d)}^2=\|F\|_{L^2(Q\times Q^*)}^2.
+\]
+
+Finally, for almost every $x\in Q$, Fourier inversion in $L^2(Q^*)$ gives
+\[
+F(x,\omega)=q^{1/2}\sum_{\lambda\in L} c_\lambda(x)e^{2\pi i\,\lambda\cdot \omega}
+\quad \text{in }L^2(Q^*).
+\]
+Since $c_\lambda(x)=f_F(x-\lambda)$, this means exactly that
+\[
+F(x,\omega)=Zf_F(x,\omega)
+\quad\text{in }L^2(Q^*)\text{ for almost every }x\in Q.
+\]
+Therefore $Zf_F=F$ in $L^2(Q\times Q^*)$, so $Z$ is onto.
+\end{proof}

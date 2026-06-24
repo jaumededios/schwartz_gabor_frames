@@ -1,0 +1,2 @@
+import Comparator.CZSolution
+import Comparator.SchwartzSolution

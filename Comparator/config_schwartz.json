@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Comparator.SchwartzChallenge",
+  "solution_module": "Comparator.SchwartzSolution",
+  "theorem_names": [
+    "GaborSchwartzComparator.schwartz_gabor_frame_tfae"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": false
+}

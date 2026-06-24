@@ -1,0 +1,127 @@
+\section*{Referee report on \texttt{Sketch/Parts/02\_Basic\_Definitions.tex}}
+
+This section is mostly standard, but several definitions are not yet safe to use as black
+boxes in the later sections. The main problems are not local correctness errors so much as
+missing hypotheses, imprecise conventions, and a few places where the notation is too weak to
+support the later arguments without extra interpretation.
+
+\subsection*{Major issues}
+
+\begin{enumerate}
+\item \textbf{Frame definition is missing countability.} In lines 56--63, a frame is defined
+for a family $(f_n)_{n\in I}$, but $I$ is never assumed countable. The expression
+\[
+\sum_{n\in I} |\langle f,f_n\rangle|^2
+\]
+is not a well-formed definition for an arbitrary index set unless one adds a convention for
+uncountable sums. Later uses are countable or finite over lattices, so the paper probably
+intends the countable case, but the current statement is not a valid standalone black box.
+This matters immediately for Proposition~\ref{prop:frame-criterion} in
+\texttt{06\_The\_Frame\_Criterion\_at\_Critical\_Density.tex}, where the index set is a lattice
+and the sum is used literally.
+
+\item \textbf{Time-frequency shifts are only defined pointwise, not on $L^2$ classes.} In
+lines 38--53, $T_x$, $M_\omega$, and $\pi(x,\omega)$ are defined for a function
+$f:\R^d\to\C$, but later sections apply them to $g\in L^2(\R^d)$ and to translated windows
+$h_r=T_{re_d}g$ as if everything were already defined on $L^2$ equivalence classes. As written,
+the definition does not say that these operators are well defined on $L^2$ classes or that they
+preserve $L^2$. This is not just pedantry: Proposition~\ref{prop:reduction} in
+\texttt{04\_Reduction\_to\_a\_Critical\_Multiwindow\_System.tex} and
+Proposition~\ref{prop:frame-criterion} both use $g\in L^2(\R^d)$ and then write $\pi(\lambda,\mu)g$
+and $T_{re_d}g$ as if the operators were already available on the Hilbert space level.
+If the intent is to work with representatives, that should be stated explicitly.
+
+\item \textbf{The Gabor-system notation loses multiplicity.} The definition in lines 49--53
+writes
+\[
+G(g,S):=\{\pi(s)g:s\in S\}
+\]
+as a set. Frames are families, not just sets: if two different indices happen to produce the
+same vector, the set notation collapses multiplicity. In this paper that may not occur for the
+specific lattices considered, but the definition itself is still too weak to serve as a black
+box. The safe version is to define $G(g,S)$ as an indexed family
+$(\pi(s)g)_{s\in S}$.
+
+\item \textbf{The Schwartz definition is too informal for later estimates.} Lines 66--69 define
+Schwartz functions by saying that every derivative decays faster than any power of $|x|$ as
+$|x|\to\infty$. That is a standard heuristic description, but it is not a precise definition
+and it leaves several things ambiguous:
+whether the decay is uniform in $x$;
+how the polynomial weights are quantified;
+and whether the usual seminorm formulation is intended.
+This matters in Section~\texttt{05\_The\_Zak\_Transform.tex}, where the proof of
+Lemma~\ref{lem:zak-basic} uses absolute and locally uniform convergence of differentiated
+Zak series, not just informal rapid decay. Later arguments in Sections~\ref{sec:frame-criterion}
+and~\ref{sec:frame-assumption} also rely on standard closure properties of the Schwartz class
+under translation, modulation, differentiation, and multiplication by polynomials. The section
+should state the standard seminorm definition if it is meant to be used rigorously as a black
+box.
+
+\end{enumerate}
+
+\subsection*{Medium issues}
+
+\begin{enumerate}
+\item \textbf{Fundamental domain and covolume need a finiteness and well-definedness clause.}
+Lines 8--13 define a fundamental domain and then define covolume as the volume of any such
+domain. The wording assumes, without saying so, that every lattice admits a fundamental domain
+of finite Lebesgue measure and that all such domains have the same volume. Both facts are true
+for full-rank lattices, but they are not contained in the definition itself. This becomes
+important in Section~\texttt{03\_The\_Lattice\_Lambda\_q.tex}, where the density
+$D(\Lambda_q)=1/\operatorname{covol}(\Lambda_q)$ is computed, and again in the remark at the end
+of \texttt{04\_Reduction\_to\_a\_Critical\_Multiwindow\_System.tex}, where
+$\operatorname{covol}(L\times L^\perp)=\operatorname{covol}(L)\operatorname{covol}(L^\perp)$
+is used as a black-box identity.
+
+\item \textbf{The annihilator notation is potentially misleading and underspecified.} Lines
+71--75 define
+\[
+L^\perp:=\{\omega\in\R^d:\lambda\cdot\omega\in\Z\ \text{for every }\lambda\in L\}.
+\]
+This is the dual lattice with respect to the character $e^{2\pi i\lambda\cdot\omega}$, not an
+Euclidean orthogonal complement. The definition is mathematically fine, but the notation
+$^\perp$ invites the wrong geometric interpretation unless the text explicitly says this is the
+annihilator/dual lattice for the pairing $\lambda\cdot\omega$. That distinction matters in
+Section~\texttt{05\_The\_Zak\_Transform.tex}, where $L^\perp$ is used both as a lattice and as
+the frequency-period lattice for the Zak transform.
+
+\item \textbf{The density definition should say what measure is being used.} Lines 16--20 define
+the density of a lattice in phase space by $D(S)=1/\operatorname{covol}(S)$. This is fine if
+$\operatorname{covol}$ is already understood to mean Lebesgue measure in the ambient Euclidean
+space, but the section never says so explicitly. Later computations in Section~\texttt{03} and
+the critical-density remark in Section~\texttt{04} rely on that convention.
+
+\end{enumerate}
+
+\subsection*{Minor issues and style-level ambiguities}
+
+\begin{enumerate}
+\item \textbf{The lattice definition is correct but could be clearer about the intended class.}
+Lines 3--5 define a lattice as a subgroup of the form $A\Z^n$ with $A$ invertible. This is the
+standard full-rank notion, so there is no mathematical problem here. Still, because the later
+sections never consider affine lattices or lower-rank discrete subgroups, it would be cleaner to
+say explicitly that only full-rank lattices are meant.
+
+\item \textbf{The rational-lattice definition is acceptable but relies on the earlier dual-lattice
+convention.} Lines 30--35 are fine once $L^\perp$ has been fixed as the dual lattice and
+$\Omega$ has been fixed as the standard symplectic form. The only concern is that the phrase
+``rational lattice'' can mean different things in other papers; here it is specific to the
+symplectic pairing, so a brief reminder of that dependency would reduce ambiguity.
+
+\item \textbf{The definition of a fundamental domain allows null-set pathologies without saying
+how they are handled.} Lines 9--11 use ``pairwise disjoint up to sets of measure zero'' and
+``their union is all of $\R^n$''. This is standard informal language, but if the later argument
+needs exact tiling behavior, it should be clear that boundaries may overlap and are ignored only
+because they are null sets. In Section~\texttt{05}, for example, the partition of $\R^d$ by
+$Q-\lambda$ is used in an $L^2$ argument, so this distinction is harmless there, but it should be
+spelled out.
+
+\end{enumerate}
+
+\subsection*{Bottom line}
+
+The section is directionally correct, but it is not yet fully safe as a black box. The most
+important repairs are: make frames countable, make the time-frequency operators explicitly
+well-defined on the functions/spaces used later, and replace the informal Schwartz definition
+with a precise one. The covolume/dual-lattice conventions should also be stated more explicitly
+so that Sections~\texttt{03}--\texttt{06} can cite them without hidden assumptions.

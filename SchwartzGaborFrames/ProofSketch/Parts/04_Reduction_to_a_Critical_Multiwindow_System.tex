@@ -1,0 +1,49 @@
+\section{Reduction to a critical multiwindow system}\label{sec:reduction}
+
+The subgroup $L=\Z^{d-1}\times q\Z$ has index $q$ in $\Z^d$, and
+\[
+\Z^d=\bigsqcup_{r=0}^{q-1}(re_d+L),
+\]
+where $e_d=(0,\dots,0,1)$.
+
+\begin{proposition}\label{prop:reduction}
+Let $g\in L^2(\R^d)$. For $0\le r<q$ define
+\[
+h_r:=T_{re_d}g.
+\]
+Then
+\[
+G(g,\Lambda_q)=\bigl(\pi(\lambda,\mu)h_r\bigr)_{\lambda\in L,\ \mu\in L^\perp,\ 0\le r<q}.
+\]
+In particular, $G(g,\Lambda_q)$ is a frame if and only if this $q$-window system is a frame.
+\end{proposition}
+
+\begin{proof}
+Every $k\in \Z^d$ can be written uniquely as
+\[
+k=\lambda+re_d,\qquad \lambda\in L,\quad 0\le r<q.
+\]
+So every point of $\Lambda_q$ has the form $(\lambda+re_d,\mu)$ with
+$\lambda\in L$, $\mu\in L^\perp$, $0\le r<q$.
+
+For such a triple,
+\[
+\pi(\lambda+re_d,\mu)g(t)
+=e^{2\pi i\,\mu\cdot t}\,g(t-\lambda-re_d)
+=\pi(\lambda,\mu)(T_{re_d}g)(t)
+=\pi(\lambda,\mu)h_r(t).
+\]
+Therefore the two families are exactly the same.
+\end{proof}
+
+\begin{remark}
+The lattice $L\times L^\perp$ is a \emph{critical-density} lattice because
+\[
+\operatorname{covol}(L\times L^\perp)
+=\operatorname{covol}(L)\operatorname{covol}(L^\perp)
+=q\cdot \frac{1}{q}
+=1.
+\]
+That is why the reduction above is useful: it turns an oversampled one-window system into
+a critical $q$-window system.
+\end{remark}

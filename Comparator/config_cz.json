@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Comparator.CZChallenge",
+  "solution_module": "Comparator.CZSolution",
+  "theorem_names": [
+    "SchwartzGaborFrames.Comparator.cz_gabor_frame_tfae"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": false
+}

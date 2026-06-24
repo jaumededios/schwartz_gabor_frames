@@ -1,0 +1,77 @@
+\section*{Refereeing report on \texttt{Parts/03\_The\_Lattice\_Lambda\_q.tex}}
+
+\section*{Overall verdict}
+
+I did not find a fatal mathematical error in this section. The identification
+\[
+L^\perp=\Z^{d-1}\times q^{-1}\Z
+\]
+is correct, the density computation gives \(D(\Lambda_q)=q\) as claimed, and the
+rationality check is valid.
+
+The main concerns are about black-box packaging and proof compression rather than a
+wrong conclusion: the section relies on a few standard facts that are not stated
+explicitly, and the proposition is slightly more specialized than the argument actually
+needs.
+
+\section*{Findings}
+
+\begin{enumerate}
+\item \textbf{The section-level hypothesis \(q\in\{2,\dots,d\}\) is stronger than what
+Proposition~\ref{prop:basic-lattice} itself uses, but later files do rely on it.}
+The lattice-theoretic claims in lines 3--18 only need \(q\ge 2\) and integrality of
+\(q\); the upper bound \(q\le d\) is not used in the density/rationality proof. That is
+not a mathematical bug, but it does mean the proposition is not completely
+self-contained as a reusable black box unless the reader also remembers that later
+sections require \(q\le d\) for the coordinate-restriction step in Section 8.
+
+This matters because an agent reading only the proposition could incorrectly conclude
+that the \(q\le d\) hypothesis is part of the lattice statement itself, when in fact it
+is only needed for the later topological reduction.
+
+\item \textbf{The density computation silently uses multiplicativity of covolume for
+direct products.}
+The argument on lines 22--27 says that a fundamental domain for \(\Z^d\) has volume 1
+and a fundamental domain for \(L^\perp\) has volume \(1/q\), hence
+\(\operatorname{covol}(\Lambda_q)=1\cdot(1/q)\). This is correct because
+\(\Lambda_q=\Z^d\times L^\perp\) is a product lattice in orthogonal coordinate blocks,
+but the proof never states the underlying lemma that covolume multiplies for products, or
+gives an explicit product fundamental domain such as
+\([0,1)^d\times[0,1)^{d-1}\times[0,1/q)\).
+
+For a Lean-facing black box, this omission is not harmless: the conclusion depends on a
+standard but nontrivial structural fact that later formalization will need in explicit
+form.
+
+\item \textbf{The rationality check is correct, but it is notation-dependent in a way
+that later users should not lose sight of.}
+The computation on lines 30--38 uses the explicit coordinate description
+\(\xi,\xi'\in\Z^{d-1}\times q^{-1}\Z\) and the standard symplectic form
+\(\Omega((m,\xi),(m',\xi'))=m\cdot\xi'-m'\cdot\xi\). This does imply
+\(\Omega(s,s')\in q^{-1}\Z\subset\Q\), but only because the last coordinate is the only
+nonintegral one and because the dot product is the standard one fixed earlier.
+
+That is fine in this paper, but it is a hidden dependency if later files want to reuse
+the proposition as an abstract statement about \(L^\perp\): the explicit identification
+of the annihilator with \(\Z^{d-1}\times q^{-1}\Z\) is doing real work here.
+\end{enumerate}
+
+\section*{Black-box use check}
+
+As a black box for later sections, the proposition is usable provided the surrounding
+global hypotheses are carried along:
+\begin{itemize}
+\item \(d\ge 2\) and \(q\in\{2,\dots,d\}\);
+\item \(L=\Z^{d-1}\times q\Z\) and \(L^\perp=\Z^{d-1}\times q^{-1}\Z\) are interpreted
+with the standard dot product;
+\item \(\Lambda_q\) is understood as \(\Z^d\times L^\perp\) in the phase-space
+splitting \((x,\omega)\in\R^d\times\R^d\).
+\end{itemize}
+
+With those conventions, the later use of this section is safe: Section 4 only needs the
+coset decomposition of \(\Z^d\), and the later density/rationality references only use
+the proposition’s conclusion.
+
+The one thing I would not streamline away in a formal version is the explicit product
+structure of \(\Lambda_q\). Without that, the density computation becomes opaque and is
+too easy to misread as a generic fact about annihilator lattices.

@@ -1,0 +1,837 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cS}{\mathcal S}
+
+\title{An Elementary Counterexample for Rational Gabor Lattices}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We give a self-contained counterexample to the statement:
+\emph{if $S\subset \R^d\times \R^d$ is a rational lattice with density $D(S)>1$,
+then there exists a Schwartz function $g$ such that the Gabor system $G(g,S)$ is a frame for
+$L^2(\R^d)$.}
+
+Our counterexample is
+\[
+\Lambda_q=\Z^d\times \bigl(\Z^{d-1}\times q^{-1}\Z\bigr),
+\qquad 2\le q\le d.
+\]
+The proof is written for readers who know multivariable calculus, linear algebra,
+and the definition of a Hilbert-space frame. In particular, we avoid Chern classes.
+The topological contradiction is obtained from an explicit differential-form computation
+and Stokes' theorem.
+\end{abstract}
+
+\section{Introduction}
+
+Gabor systems are built from one function $g$ by translating it in time and modulating it
+in frequency. A natural question is:
+
+\medskip
+\emph{If a lattice in phase space has density $>1$, is that enough to guarantee the
+existence of a nice window $g$---for example a Schwartz function---whose Gabor system is a frame?}
+\medskip
+
+For arbitrary lattices the answer is known to be subtle. The purpose of this note is to show
+that even for \emph{rational} lattices the answer is \emph{no}.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge 2$ and let $q\in\{2,\dots,d\}$. Define
+\[
+\Lambda_q:=\Z^d\times\bigl(\Z^{d-1}\times q^{-1}\Z\bigr)\subset \R^d\times \R^d.
+\]
+Then:
+\begin{enumerate}
+\item $\Lambda_q$ is a rational lattice;
+\item its density is $D(\Lambda_q)=q>1$;
+\item for no Schwartz function $g\in \cS(\R^d)$ is the Gabor system
+\[
+G(g,\Lambda_q):=\{\pi(s)g:s\in \Lambda_q\}
+\]
+a frame for $L^2(\R^d)$.
+\end{enumerate}
+\end{theorem}
+
+The proof has two main parts.
+
+\begin{enumerate}
+\item We rewrite the one-window Gabor system on $\Lambda_q$ as a critical-density
+$q$-window Gabor system. The Zak transform turns the frame inequalities into pointwise
+bounds on a certain function.
+\item Those bounds produce $q$ smooth complex-valued functions on a torus which can never
+vanish simultaneously. We show that such functions cannot exist by an explicit integral
+computation on the torus.
+\end{enumerate}
+
+\section{Basic definitions}
+
+\begin{definition}[Lattice]
+A \emph{lattice} in $\R^n$ is a subgroup of the form $A\Z^n$, where $A$ is an invertible
+$n\times n$ real matrix.
+\end{definition}
+
+\begin{definition}[Fundamental domain and covolume]
+Let $L\subset \R^n$ be a lattice. A measurable set $Q\subset \R^n$ is called a
+\emph{fundamental domain} for $L$ if the translates $Q+\lambda$, $\lambda\in L$, are pairwise
+disjoint up to sets of measure zero and their union is all of $\R^n$.
+
+The \emph{covolume} of $L$ is the volume of any fundamental domain of $L$.
+\end{definition}
+
+\begin{definition}[Density]
+If $S\subset \R^d\times \R^d$ is a lattice, its \emph{density} is
+\[
+D(S):=\frac{1}{\operatorname{covol}(S)}.
+\]
+\end{definition}
+
+\begin{definition}[Symplectic form]
+For $s=(x,\omega)$ and $s'=(x',\omega')$ in $\R^d\times \R^d$, define
+\[
+\Omega(s,s'):=x\cdot \omega'-x'\cdot \omega.
+\]
+\end{definition}
+
+\begin{definition}[Rational lattice]
+A lattice $S\subset \R^d\times \R^d$ is called \emph{rational} if
+\[
+\Omega(s,s')\in \Q
+\qquad\text{for all }s,s'\in S.
+\]
+\end{definition}
+
+\begin{definition}[Translations, modulations, and Gabor systems]
+Let $x,\omega\in \R^d$. For a function $f:\R^d\to \C$ define
+\[
+T_xf(t):=f(t-x),
+\qquad
+M_\omega f(t):=e^{2\pi i\,\omega\cdot t}f(t).
+\]
+The \emph{time-frequency shift} by $(x,\omega)$ is
+\[
+\pi(x,\omega):=M_\omega T_x.
+\]
+If $g\in L^2(\R^d)$ and $S\subset \R^d\times \R^d$, the corresponding
+\emph{Gabor system} is
+\[
+G(g,S):=\{\pi(s)g:s\in S\}.
+\]
+\end{definition}
+
+\begin{definition}[Frame]
+Let $H$ be a Hilbert space. A family $(f_n)_{n\in I}\subset H$ is a \emph{frame} for $H$
+if there exist constants $A,B>0$ such that
+\[
+A\|f\|_H^2\le \sum_{n\in I} |\langle f,f_n\rangle|^2\le B\|f\|_H^2
+\qquad \text{for every }f\in H.
+\]
+The constants $A$ and $B$ are called \emph{frame bounds}.
+\end{definition}
+
+\begin{definition}[Schwartz function]
+A function $g:\R^d\to \C$ is a \emph{Schwartz function} if $g$ is infinitely differentiable
+and every derivative of $g$ decays faster than any power of $|x|$ as $|x|\to \infty$.
+\end{definition}
+
+\begin{definition}[Annihilator lattice]
+If $L\subset \R^d$ is a lattice, its \emph{annihilator} is
+\[
+L^\perp:=\{\omega\in \R^d:\lambda\cdot \omega\in \Z\ \text{for every }\lambda\in L\}.
+\]
+\end{definition}
+
+\section{The lattice $\Lambda_q$}
+
+We now introduce the lattice that will provide the counterexample. Fix integers
+$d\ge 2$ and $q\in\{2,\dots,d\}$, and define
+\[
+L:=\Z^{d-1}\times q\Z\subset \R^d.
+\]
+Then
+\[
+L^\perp=\Z^{d-1}\times q^{-1}\Z.
+\]
+Therefore
+\[
+\Lambda_q=\Z^d\times L^\perp.
+\]
+
+\begin{proposition}\label{prop:basic-lattice}
+The lattice $\Lambda_q$ is rational and has density $D(\Lambda_q)=q$.
+\end{proposition}
+
+\begin{proof}
+A fundamental domain for $\Z^d$ has volume $1$. A fundamental domain for
+$L^\perp=\Z^{d-1}\times q^{-1}\Z$ has volume $1/q$. Hence
+\[
+\operatorname{covol}(\Lambda_q)=1\cdot \frac{1}{q}=\frac{1}{q},
+\qquad
+D(\Lambda_q)=q.
+\]
+
+Now take
+\[
+s=(m,\xi),\qquad s'=(m',\xi')\in \Lambda_q,
+\]
+where $m,m'\in \Z^d$ and $\xi,\xi'\in \Z^{d-1}\times q^{-1}\Z$. Then
+\[
+\Omega(s,s')=m\cdot \xi'-m'\cdot \xi\in q^{-1}\Z\subset \Q.
+\]
+So $\Lambda_q$ is rational.
+\end{proof}
+
+\section{Reduction to a critical multiwindow system}
+
+The subgroup $L=\Z^{d-1}\times q\Z$ has index $q$ in $\Z^d$, and
+\[
+\Z^d=\bigsqcup_{r=0}^{q-1}(re_d+L),
+\]
+where $e_d=(0,\dots,0,1)$.
+
+\begin{proposition}\label{prop:reduction}
+Let $g\in L^2(\R^d)$. For $0\le r<q$ define
+\[
+h_r:=T_{re_d}g.
+\]
+Then
+\[
+G(g,\Lambda_q)=\{\pi(\lambda,\mu)h_r:\lambda\in L,\ \mu\in L^\perp,\ 0\le r<q\}.
+\]
+In particular, $G(g,\Lambda_q)$ is a frame if and only if this $q$-window system is a frame.
+\end{proposition}
+
+\begin{proof}
+Every $k\in \Z^d$ can be written uniquely as
+\[
+k=\lambda+re_d,\qquad \lambda\in L,\quad 0\le r<q.
+\]
+So every point of $\Lambda_q$ has the form $(\lambda+re_d,\mu)$ with
+$\lambda\in L$, $\mu\in L^\perp$, $0\le r<q$.
+
+For such a triple,
+\[
+\pi(\lambda+re_d,\mu)g(t)
+=e^{2\pi i\,\mu\cdot t}\,g(t-\lambda-re_d)
+=\pi(\lambda,\mu)(T_{re_d}g)(t)
+=\pi(\lambda,\mu)h_r(t).
+\]
+Therefore the two families are exactly the same.
+\end{proof}
+
+\begin{remark}
+The lattice $L\times L^\perp$ is a \emph{critical-density} lattice because
+\[
+\operatorname{covol}(L\times L^\perp)
+=\operatorname{covol}(L)\operatorname{covol}(L^\perp)
+=q\cdot \frac{1}{q}
+=1.
+\]
+That is why the reduction above is useful: it turns an oversampled one-window system into
+a critical $q$-window system.
+\end{remark}
+
+\section{The Zak transform}
+
+Define
+\[
+Q=[0,1)^{d-1}\times [0,q),
+\qquad
+Q^*=[0,1)^{d-1}\times [0,1/q).
+\]
+Then $Q$ is a fundamental domain for $L$ and $Q^*$ is a fundamental domain for $L^\perp$.
+
+\begin{definition}[Zak transform]
+For $f\in \cS(\R^d)$ define
+\[
+(Zf)(x,\omega):=
+q^{1/2}\sum_{\lambda\in L} f(x-\lambda)e^{2\pi i\,\lambda\cdot \omega},
+\qquad x,\omega\in \R^d.
+\]
+\end{definition}
+
+The next lemma lists the three basic properties that we need.
+
+\begin{lemma}\label{lem:zak-basic}
+Let $f\in \cS(\R^d)$.
+\begin{enumerate}
+\item $Zf$ is a smooth function on $\R^d\times \R^d$.
+\item For every $\lambda_0\in L$ and $\mu_0\in L^\perp$,
+\[
+Zf(x+\lambda_0,\omega)=e^{2\pi i\,\lambda_0\cdot \omega}Zf(x,\omega),
+\]
+\[
+Zf(x,\omega+\mu_0)=Zf(x,\omega).
+\]
+\item For every $\lambda\in L$ and $\mu\in L^\perp$,
+\[
+Z(\pi(\lambda,\mu)f)(x,\omega)
+=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)}Zf(x,\omega).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $f$ is Schwartz, all derivatives of $f$ decay faster than any power of $|x|$.
+This implies that every differentiated series
+\[
+\partial_x^\alpha\partial_\omega^\beta Zf(x,\omega)
+=
+q^{1/2}\sum_{\lambda\in L}
+(2\pi i\lambda)^\beta(\partial^\alpha f)(x-\lambda)e^{2\pi i\,\lambda\cdot \omega}
+\]
+converges absolutely and locally uniformly. Therefore $Zf$ is smooth.
+
+For the first periodicity relation,
+\[
+\begin{aligned}
+Zf(x+\lambda_0,\omega)
+&=q^{1/2}\sum_{\lambda\in L}f(x+\lambda_0-\lambda)e^{2\pi i\,\lambda\cdot \omega}\\
+&=q^{1/2}\sum_{\kappa\in L}f(x-\kappa)e^{2\pi i\,(\kappa+\lambda_0)\cdot \omega}\\
+&=e^{2\pi i\,\lambda_0\cdot \omega}Zf(x,\omega),
+\end{aligned}
+\]
+where $\kappa=\lambda-\lambda_0$.
+
+For the second periodicity relation, note that if $\mu_0\in L^\perp$, then
+$\lambda\cdot \mu_0\in \Z$ for every $\lambda\in L$, so
+\[
+e^{2\pi i\,\lambda\cdot (\omega+\mu_0)}=e^{2\pi i\,\lambda\cdot \omega}.
+\]
+Hence $Zf(x,\omega+\mu_0)=Zf(x,\omega)$.
+
+Finally,
+\[
+\begin{aligned}
+Z(\pi(\lambda,\mu)f)(x,\omega)
+&=q^{1/2}\sum_{\nu\in L} e^{2\pi i\,\mu\cdot (x-\nu)}f(x-\nu-\lambda)e^{2\pi i\,\nu\cdot \omega}\\
+&=e^{2\pi i\,\mu\cdot x}
+q^{1/2}\sum_{\nu\in L} f(x-\nu-\lambda)e^{2\pi i\,\nu\cdot \omega},
+\end{aligned}
+\]
+and because $\mu\in L^\perp$, we have $\mu\cdot \nu\in \Z$, so no extra factor appears.
+Now substitute $\kappa=\nu+\lambda$ to get
+\[
+\begin{aligned}
+Z(\pi(\lambda,\mu)f)(x,\omega)
+&=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)}
+q^{1/2}\sum_{\kappa\in L}f(x-\kappa)e^{2\pi i\,\kappa\cdot \omega}\\
+&=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)}Zf(x,\omega).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:characters}
+The functions
+\[
+e_{\lambda,\mu}(x,\omega):=e^{2\pi i(\mu\cdot x-\lambda\cdot \omega)},
+\qquad \lambda\in L,\ \mu\in L^\perp,
+\]
+form an orthonormal basis of $L^2(Q\times Q^*)$.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+\lambda=(n_1,\dots,n_{d-1},qn_d),\qquad
+\mu=(m_1,\dots,m_{d-1},m_d/q),
+\]
+with $m,n\in \Z^d$. Introduce rescaled coordinates
+\[
+u_i=x_i,\quad v_i=\omega_i\quad (1\le i\le d-1),
+\qquad
+u_d=\frac{x_d}{q},\quad v_d=q\omega_d.
+\]
+Then $(x,\omega)\in Q\times Q^*$ corresponds exactly to $(u,v)\in [0,1)^{2d}$.
+The Jacobian of this change of variables is $1$, so it preserves Lebesgue measure.
+Also
+\[
+\mu\cdot x-\lambda\cdot \omega = m\cdot u-n\cdot v.
+\]
+Thus $e_{\lambda,\mu}$ becomes the standard Fourier character
+\[
+e^{2\pi i(m\cdot u-n\cdot v)}
+\]
+on the cube $[0,1)^{2d}$. The standard Fourier characters form an orthonormal basis of
+$L^2([0,1)^{2d})$, so the functions $e_{\lambda,\mu}$ form an orthonormal basis of
+$L^2(Q\times Q^*)$.
+\end{proof}
+
+\begin{proposition}\label{prop:zak-unitary}
+The Zak transform extends uniquely to a unitary operator
+\[
+Z:L^2(\R^d)\to L^2(Q\times Q^*).
+\]
+\end{proposition}
+
+\begin{proof}
+We first prove that $Z$ is an isometry on $\cS(\R^d)$.
+Fix $f\in \cS(\R^d)$ and fix $x\in Q$. The functions
+\[
+q^{1/2}e^{2\pi i\,\lambda\cdot \omega},\qquad \lambda\in L,
+\]
+form an orthonormal basis of $L^2(Q^*)$. Therefore Parseval's identity gives
+\[
+\int_{Q^*}|Zf(x,\omega)|^2\,d\omega
+=\sum_{\lambda\in L}|f(x-\lambda)|^2.
+\]
+Now integrate over $x\in Q$:
+\[
+\int_Q\int_{Q^*}|Zf(x,\omega)|^2\,d\omega\,dx
+=\int_Q \sum_{\lambda\in L}|f(x-\lambda)|^2\,dx.
+\]
+The sets $Q-\lambda$, $\lambda\in L$, partition $\R^d$, so the right-hand side equals
+\[
+\int_{\R^d}|f(t)|^2\,dt.
+\]
+Thus $Z$ is an isometry on $\cS(\R^d)$, and since $\cS(\R^d)$ is dense in $L^2(\R^d)$,
+$Z$ extends uniquely to an isometry
+\[
+Z:L^2(\R^d)\to L^2(Q\times Q^*).
+\]
+
+It remains to prove surjectivity. Let $F\in L^2(Q\times Q^*)$. By Fubini's theorem,
+for almost every $x\in Q$ the function $\omega\mapsto F(x,\omega)$ belongs to $L^2(Q^*)$.
+For such $x$ and for $\lambda\in L$, define
+\[
+c_\lambda(x):=
+q^{1/2}\int_{Q^*}F(x,\omega)e^{-2\pi i\,\lambda\cdot \omega}\,d\omega.
+\]
+For fixed $\lambda$, the map $x\mapsto c_\lambda(x)$ is measurable. For almost every $x$,
+the numbers $c_\lambda(x)$ are exactly the Fourier coefficients of $F(x,\cdot)$ with respect
+to the orthonormal basis $\{q^{1/2}e^{2\pi i\,\lambda\cdot \omega}\}_{\lambda\in L}$.
+So Parseval gives
+\[
+\sum_{\lambda\in L}|c_\lambda(x)|^2=\int_{Q^*}|F(x,\omega)|^2\,d\omega
+\qquad\text{for almost every }x\in Q.
+\]
+Define a function $f_F$ on $\R^d$ by
+\[
+f_F(x-\lambda):=c_\lambda(x),
+\qquad x\in Q,\ \lambda\in L.
+\]
+This is well defined almost everywhere because the sets $Q-\lambda$ partition $\R^d$.
+Integrating the previous identity in $x$ shows that $f_F\in L^2(\R^d)$ and
+\[
+\|f_F\|_{L^2(\R^d)}^2=\|F\|_{L^2(Q\times Q^*)}^2.
+\]
+
+Finally, for almost every $x\in Q$, Fourier inversion in $L^2(Q^*)$ gives
+\[
+F(x,\omega)=q^{1/2}\sum_{\lambda\in L} c_\lambda(x)e^{2\pi i\,\lambda\cdot \omega}
+\quad \text{in }L^2(Q^*).
+\]
+Since $c_\lambda(x)=f_F(x-\lambda)$, this means exactly that
+\[
+F(x,\omega)=Zf_F(x,\omega)
+\quad\text{in }L^2(Q^*)\text{ for almost every }x\in Q.
+\]
+Therefore $Zf_F=F$ in $L^2(Q\times Q^*)$, so $Z$ is onto.
+\end{proof}
+
+\section{The frame criterion at critical density}
+
+\begin{proposition}\label{prop:frame-criterion}
+Let $h_0,\dots,h_{m-1}\in \cS(\R^d)$ and define
+\[
+m_h(x,\omega):=\sum_{r=0}^{m-1}|Zh_r(x,\omega)|^2.
+\]
+Then for every $f\in L^2(\R^d)$,
+\[
+\sum_{r=0}^{m-1}\sum_{\lambda\in L}\sum_{\mu\in L^\perp}
+|\langle f,\pi(\lambda,\mu)h_r\rangle|^2
+=
+\int_{Q\times Q^*}|Zf(x,\omega)|^2\,m_h(x,\omega)\,dx\,d\omega.
+\]
+Consequently, the system
+\[
+\{\pi(\lambda,\mu)h_r:\lambda\in L,\ \mu\in L^\perp,\ 0\le r<m\}
+\]
+is a frame for $L^2(\R^d)$ if and only if there exist constants $A,B>0$ such that
+\[
+A\le m_h(x,\omega)\le B
+\qquad\text{for almost every }(x,\omega)\in Q\times Q^*.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $r$. Since $h_r$ is Schwartz, Lemma \ref{lem:zak-basic} shows that $Zh_r$ is smooth,
+hence bounded on the compact set $Q\times Q^*$. Therefore
+$Zf\,\overline{Zh_r}\in L^2(Q\times Q^*)$.
+
+Using Proposition \ref{prop:zak-unitary} and Lemma \ref{lem:zak-basic}, we get
+\[
+\langle f,\pi(\lambda,\mu)h_r\rangle
+=\langle Zf,Z(\pi(\lambda,\mu)h_r)\rangle
+=\langle Zf,e_{\lambda,\mu}Zh_r\rangle
+=\langle Zf\,\overline{Zh_r},e_{\lambda,\mu}\rangle.
+\]
+By Lemma \ref{lem:characters}, the functions $e_{\lambda,\mu}$ form an orthonormal basis
+of $L^2(Q\times Q^*)$. So Parseval gives
+\[
+\sum_{\lambda\in L}\sum_{\mu\in L^\perp}
+|\langle f,\pi(\lambda,\mu)h_r\rangle|^2
+=
+\int_{Q\times Q^*}|Zf|^2\,|Zh_r|^2.
+\]
+Now sum over $r=0,\dots,m-1$.
+
+The equivalence with the pointwise bounds for $m_h$ is immediate. If
+$A\le m_h\le B$, then
+\[
+A\|Zf\|_2^2\le \int |Zf|^2m_h\le B\|Zf\|_2^2,
+\]
+and $Z$ is unitary. Conversely, if the system is a frame, then because $Z$ is onto,
+\[
+A\|F\|_2^2\le \int_{Q\times Q^*}|F|^2m_h\le B\|F\|_2^2
+\]
+for every $F\in L^2(Q\times Q^*)$. Applying this with $F=\mathbf 1_E$ for measurable
+sets $E\subset Q\times Q^*$ shows that $A\le m_h\le B$ almost everywhere.
+\end{proof}
+
+\section{What the frame assumption gives us}
+
+From now on assume, for contradiction, that there exists
+$g\in \cS(\R^d)$ such that $G(g,\Lambda_q)$ is a frame.
+
+For $0\le r<q$, define
+\[
+h_r:=T_{re_d}g.
+\]
+By Proposition \ref{prop:reduction} and Proposition \ref{prop:frame-criterion}, there exist
+constants $A,B>0$ such that
+\[
+A\le m_g(x,\omega):=\sum_{r=0}^{q-1}|Zh_r(x,\omega)|^2\le B
+\]
+for almost every $(x,\omega)\in Q\times Q^*$.
+
+Each $Zh_r$ is smooth, so $m_g$ is continuous. Also, because of the quasi-periodicity in
+Lemma \ref{lem:zak-basic},
+\[
+|Zh_r(x+\lambda,\omega+\mu)|=|Zh_r(x,\omega)|
+\qquad (\lambda\in L,\ \mu\in L^\perp).
+\]
+Therefore $m_g$ is periodic with respect to the lattice $L\times L^\perp$ and descends to a
+continuous function on the torus
+\[
+X:=(\R^d/L)\times (\R^d/L^\perp).
+\]
+Since $m_g\ge A$ almost everywhere and $m_g$ is continuous, in fact
+\[
+m_g(x,\omega)\ge A
+\qquad\text{for every }(x,\omega)\in X.
+\]
+Indeed, if $m_g(x_0,\omega_0)<A$, continuity would force the same strict inequality on a whole
+open neighborhood of $(x_0,\omega_0)$, and that open neighborhood has positive Lebesgue measure,
+contradicting the almost-everywhere bound.
+
+So we have proved:
+\[
+m_g(x,\omega)>0
+\qquad\text{for every }(x,\omega)\in \R^d\times \R^d.
+\]
+
+\section{Rescaled coordinates and a nonvanishing vector-valued function}
+
+Introduce rescaled coordinates
+\[
+u_i=x_i,\quad v_i=\omega_i\quad (1\le i\le d-1),
+\qquad
+u_d=\frac{x_d}{q},\quad v_d=q\omega_d.
+\]
+Equivalently,
+\[
+x(u)=(u_1,\dots,u_{d-1},qu_d),
+\qquad
+\omega(v)=(v_1,\dots,v_{d-1},v_d/q).
+\]
+
+For $0\le r<q$, define
+\[
+\widetilde s_r(u,v):=Zh_r(x(u),\omega(v)).
+\]
+If $n,m\in \Z^d$, then Lemma \ref{lem:zak-basic} gives
+\[
+\widetilde s_r(u+n,v+m)=e^{2\pi i\,n\cdot v}\widetilde s_r(u,v).
+\]
+
+Now restrict to the $2q$ real variables
+\[
+(u_1,\dots,u_q,v_1,\dots,v_q),
+\]
+and set the remaining coordinates equal to $0$. Define
+\[
+F_r(u,v):=\widetilde s_r(u_1,\dots,u_q,0,\dots,0,\ v_1,\dots,v_q,0,\dots,0),
+\]
+where now $u,v\in \R^q$.
+
+Then the vector-valued function
+\[
+F(u,v):=(F_0(u,v),\dots,F_{q-1}(u,v))\in \C^q
+\]
+satisfies the following two properties:
+
+\begin{enumerate}
+\item for every $n,m\in \Z^q$,
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v);
+\]
+\item $F(u,v)\neq 0$ for every $(u,v)\in \R^q\times \R^q$.
+\end{enumerate}
+
+The second property holds because
+\[
+\sum_{r=0}^{q-1}|F_r(u,v)|^2
+=
+m_g(x(u),\omega(v)),
+\]
+and the right-hand side is strictly positive everywhere.
+
+Thus, if the frame existed, we would obtain a smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+with the twisted periodicity law
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v).
+\]
+
+\section{An elementary topological obstruction}
+
+This section is the heart of the proof. We show that such an $F$ cannot exist.
+
+\subsection*{Step 1: normalize the vector}
+
+Define
+\[
+\psi(u,v):=\frac{F(u,v)}{\|F(u,v)\|}\in S^{2q-1}\subset \C^q.
+\]
+Since multiplication by a complex number of modulus $1$ does not change the norm,
+$\psi$ has the same periodicity law:
+\[
+\psi(u+n,v+m)=e^{2\pi i\,n\cdot v}\psi(u,v).
+\]
+
+\subsection*{Step 2: a concrete 1-form on the sphere}
+
+Write a point of $\C^q$ as $z=(z_0,\dots,z_{q-1})$.
+On the unit sphere
+\[
+S^{2q-1}:=\{z\in \C^q:|z_0|^2+\cdots+|z_{q-1}|^2=1\}
+\]
+consider the differential 1-form
+\[
+\alpha_0:=\frac{1}{2\pi i}\sum_{r=0}^{q-1}\overline{z_r}\,dz_r.
+\]
+Its exterior derivative is
+\[
+d\alpha_0=\frac{1}{2\pi i}\sum_{r=0}^{q-1} d\overline{z_r}\wedge dz_r.
+\]
+
+\begin{remark}
+The symbol $dz_r$ means the differential of the coordinate function $z_r$.
+The wedge product $\wedge$ is the antisymmetric product of differential forms.
+We only need three facts:
+\begin{enumerate}
+\item $d(\eta\wedge \theta)=d\eta\wedge \theta + (-1)^{\deg \eta}\eta\wedge d\theta$;
+\item if a differential form has degree larger than the dimension of the manifold,
+then it is automatically $0$;
+\item the integral of an exact top-degree form over a compact manifold without boundary is $0$
+(Stokes' theorem).
+\end{enumerate}
+\end{remark}
+
+Because $S^{2q-1}$ has real dimension $2q-1$, every differential form of degree $2q$ on
+$S^{2q-1}$ is zero. In particular,
+\[
+(d\alpha_0)^q=0
+\qquad\text{on }S^{2q-1}.
+\]
+
+\subsection*{Step 3: pull the form back to $\R^{2q}$}
+
+Define
+\[
+\alpha:=\psi^*\alpha_0
+=\frac{1}{2\pi i}\sum_{r=0}^{q-1}\overline{\psi_r}\,d\psi_r,
+\]
+where $\psi=(\psi_0,\dots,\psi_{q-1})$.
+Then
+\[
+d\alpha=\psi^*(d\alpha_0).
+\]
+Therefore
+\[
+(d\alpha)^q=\psi^*((d\alpha_0)^q)=0
+\qquad\text{on }\R^{2q}.
+\]
+
+\subsection*{Step 4: how $\alpha$ changes under lattice shifts}
+
+Let $n,m\in \Z^q$. Since
+\[
+\psi(u+n,v+m)=e^{2\pi i\,n\cdot v}\psi(u,v),
+\]
+we compute
+\[
+\begin{aligned}
+\alpha(u+n,v+m)
+&=\frac{1}{2\pi i}\sum_{r=0}^{q-1}
+\overline{e^{2\pi i\,n\cdot v}\psi_r(u,v)}\,
+d\bigl(e^{2\pi i\,n\cdot v}\psi_r(u,v)\bigr)\\
+&=\frac{1}{2\pi i}\sum_{r=0}^{q-1}
+\overline{\psi_r(u,v)}\,
+\bigl(2\pi i\,\psi_r(u,v)\sum_{j=1}^q n_j\,dv_j + d\psi_r(u,v)\bigr)\\
+&=\alpha(u,v)+\sum_{j=1}^q n_j\,dv_j,
+\end{aligned}
+\]
+because $\sum_{r=0}^{q-1}|\psi_r(u,v)|^2=1$.
+
+Hence the 1-form
+\[
+\beta:=\alpha-\sum_{j=1}^q u_j\,dv_j
+\]
+is $\Z^q\times \Z^q$-periodic, so it descends to a smooth 1-form on the torus
+\[
+\T^{2q}:=(\R^q/\Z^q)\times (\R^q/\Z^q).
+\]
+Differentiating, we obtain on $\T^{2q}$ the identity
+\[
+d\alpha=\omega_0+d\beta,
+\qquad
+\omega_0:=\sum_{j=1}^q du_j\wedge dv_j.
+\]
+
+\subsection*{Step 5: the crucial integral}
+
+We now compare the two $2$-forms $d\alpha$ and $\omega_0$ on $\T^{2q}$.
+For $0\le t\le 1$, define
+\[
+\omega_t:=\omega_0+t\,d\beta.
+\]
+Then each $\omega_t$ is closed. Differentiate the function
+\[
+t\longmapsto \int_{\T^{2q}}\omega_t^q.
+\]
+Using the product rule for differential forms,
+\[
+\frac{d}{dt}\omega_t^q
+=q\,d\beta\wedge \omega_t^{q-1}
+=q\,d(\beta\wedge \omega_t^{q-1}),
+\]
+because $d\omega_t=0$.
+Now integrate over $\T^{2q}$ and apply Stokes' theorem:
+\[
+\frac{d}{dt}\int_{\T^{2q}}\omega_t^q
+=q\int_{\T^{2q}} d(\beta\wedge \omega_t^{q-1})
+=0.
+\]
+So the integral is constant in $t$, and therefore
+\[
+\int_{\T^{2q}}(d\alpha)^q
+=\int_{\T^{2q}}(\omega_0+d\beta)^q
+=\int_{\T^{2q}}\omega_0^q.
+\]
+
+Let us compute the right-hand side. Since
+\[
+\omega_0=\sum_{j=1}^q du_j\wedge dv_j,
+\]
+its $q$-th power is
+\[
+\omega_0^q=q!\,du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q.
+\]
+With the standard orientation on $\T^{2q}$,
+\[
+\int_{\T^{2q}}du_1\wedge dv_1\wedge \cdots \wedge du_q\wedge dv_q=1.
+\]
+Hence
+\[
+\int_{\T^{2q}}\omega_0^q=q!\neq 0.
+\]
+Therefore
+\[
+\int_{\T^{2q}}(d\alpha)^q=q!\neq 0.
+\]
+
+But this is impossible, because we already proved that $(d\alpha)^q=0$ pointwise.
+This contradiction shows that our original function $F$ cannot exist.
+
+\begin{proposition}\label{prop:top-obstruction}
+There is no smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+such that
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v)
+\qquad\text{for all }u,v\in \R^q,\ n,m\in \Z^q.
+\]
+\end{proposition}
+
+\section{Conclusion}
+
+We can now finish the proof of Theorem \ref{thm:main}.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Proposition \ref{prop:basic-lattice}, the lattice $\Lambda_q$ is rational and has density
+$D(\Lambda_q)=q>1$.
+
+Suppose, toward a contradiction, that there exists $g\in \cS(\R^d)$ such that
+$G(g,\Lambda_q)$ is a frame. Sections 5--7 show that this assumption produces a smooth map
+\[
+F:\R^{2q}\to \C^q\setminus\{0\}
+\]
+with
+\[
+F(u+n,v+m)=e^{2\pi i\,n\cdot v}F(u,v)
+\qquad (n,m\in \Z^q).
+\]
+But Proposition \ref{prop:top-obstruction} says that no such map exists.
+
+This contradiction proves that no Schwartz function $g$ can generate a Gabor frame
+$G(g,\Lambda_q)$.
+\end{proof}
+
+\section{The smallest concrete example}
+
+The first explicit case is
+\[
+d=2,\qquad q=2,\qquad
+\Lambda_2=\Z^2\times \left(\Z\times \tfrac12\Z\right).
+\]
+It is a rational lattice of density $2$, but there is no Schwartz function
+$g\in \cS(\R^2)$ such that $G(g,\Lambda_2)$ is a frame for $L^2(\R^2)$.
+
+\bigskip
+\noindent
+So the statement
+\[
+\text{``every rational lattice of density $>1$ admits a Schwartz Gabor frame window''}
+\]
+is false.
+
+\end{document}

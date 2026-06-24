@@ -1,0 +1,46 @@
+\section{The lattice $\Lambda_q$}\label{sec:lattice-lambda-q}
+
+We now introduce the lattice that will provide the counterexample. Fix integers
+$d\ge 2$ and $q\in\{2,\dots,d\}$, and define
+\[
+L:=\Z^{d-1}\times q\Z\subset \R^d.
+\]
+Then
+\[
+L^\perp=\Z^{d-1}\times q^{-1}\Z.
+\]
+Therefore
+\[
+\Lambda_q=\Z^d\times L^\perp.
+\]
+
+\begin{proposition}\label{prop:basic-lattice}
+The lattice $\Lambda_q$ is rational and has density $D(\Lambda_q)=q$.
+\end{proposition}
+
+\begin{proof}
+A direct check shows that $\omega=(\omega_1,\dots,\omega_d)$ belongs to $L^\perp$ if and only if
+$\omega_i\in \Z$ for $1\le i\le d-1$ and $q\omega_d\in \Z$, which proves the formula above for
+$L^\perp$.
+
+Now
+\[
+[0,1)^d\times [0,1)^{d-1}\times [0,1/q)
+\]
+is a fundamental domain for $\Lambda_q=\Z^d\times (\Z^{d-1}\times q^{-1}\Z)$. Hence
+\[
+\operatorname{covol}(\Lambda_q)=1\cdot \frac{1}{q}=\frac{1}{q},
+\qquad
+D(\Lambda_q)=q.
+\]
+
+Now take
+\[
+s=(m,\xi),\qquad s'=(m',\xi')\in \Lambda_q,
+\]
+where $m,m'\in \Z^d$ and $\xi,\xi'\in \Z^{d-1}\times q^{-1}\Z$. Then
+\[
+\Omega(s,s')=m\cdot \xi'-m'\cdot \xi\in q^{-1}\Z\subset \Q.
+\]
+So $\Lambda_q$ is rational.
+\end{proof}
